@@ -51,7 +51,7 @@ func _on_scoreboard_gui_input(event: InputEvent) -> void:
 	):
 		transition_scene(SCENES["scoreboard"])
 
-# Credits inputEvent	
+# Credits inputEvent function to bring user to credit scene when credits is pressed	
 func _on_credits_gui_input(event: InputEvent) -> void:
 	if (
 		event is InputEventMouseButton 
