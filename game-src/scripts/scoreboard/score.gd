@@ -6,8 +6,8 @@ extends PanelContainer
 @onready var time: Label = $HBoxContainer/Time
 @onready var date: Label = $HBoxContainer/Date
 
-const _grey: Color = Color("#1c1c1c9a")
-const _blue: Color = Color("#0320269a")
+const _GREY: Color = Color("#1c1c1c9a")
+const _BLUE: Color = Color("#0320269a")
 
 
 func setup(index: String, score: String, wave: String, time: String, date: String) -> void:
@@ -27,8 +27,8 @@ func update() -> void:
 func _set_background(index) -> void:
 	var style := self.get_theme_stylebox("panel").duplicate()
 	if (int(index) % 2 ==  0):
-		style.bg_color = _grey
+		style.bg_color = _GREY
 	else:
-		style.bg_color = _blue
+		style.bg_color = _BLUE
 		
 	self.add_theme_stylebox_override("panel", style)

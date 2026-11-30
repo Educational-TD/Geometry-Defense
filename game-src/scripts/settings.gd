@@ -34,7 +34,7 @@ var _settings_config: ConfigFile ## Stores loaded settings
 var difficulty: Difficulty = Difficulty.GRADE_6
 ## Volume in range, [0, 1.0]
 var volume: float = 0.5
- ## Game keybinds ["action": "keycode"]
+## Game keybinds ["action": "keycode"]
 var keybinds: Dictionary[String, String] = default_keybinds.duplicate()
 
 ## When this class is loaded the player config is loaded

@@ -1,7 +1,7 @@
 extends Control
 
 @onready var scores = $MarginContainer/VBoxContainer/Scores
-const HighScore: PackedScene = preload("res://scenes/scoreboard/high_score.tscn")
+const HIGH_SCORE: PackedScene = preload("res://scenes/scoreboard/score.tscn")
 
 const _MONTHS = {
 	0: "Jan",
@@ -33,12 +33,12 @@ func get_highscores() -> void:
 	var same_time = "12:34:56" # Simulate same time sorting
 	# Temp values
 	for i in range(5):
-		var newScore = HighScore.instantiate()
-		scores.add_child(newScore)
+		var new_score = HIGH_SCORE.instantiate()
+		scores.add_child(new_score)
 		# TODO: Replace this with real values
 		var temp_wave = _temp_wave() if i % 2 == 1 else same_wave
 		var temp_time = same_time if i in [0,2] else _temp_time()
-		newScore.setup(
+		new_score.setup(
 			str(i), 
 			_temp_score(temp_wave), 
 			temp_wave, 
