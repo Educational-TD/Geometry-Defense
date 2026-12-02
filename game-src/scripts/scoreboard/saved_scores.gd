@@ -32,17 +32,24 @@ class Score:
 	var wave: int ## Wave reached
 	var time: String ## Duration of run
 	var date: String ## Date of run completion
-	var _placeholder: bool = false ## Indicator if the score exists
+	var _is_blank: bool = true ## Indicator if the score exists
 
-	func _init(score: int = 0, wave: int = 0, time: String = "", date: String = "") -> void:
+	func _init(
+		blank: bool = false,
+		score: int = 0,
+		wave: int = 0,
+		time: String = "",
+		date: String = "",
+	) -> void:
 		self.score = score
 		self.wave = wave
 		self.time = time
 		self.date = date
+		_is_blank = blank
 
 	## Return true if the score is a placeholder 
 	func score_is_blank() -> bool:
-		return _placeholder
+		return _is_blank
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -50,7 +57,7 @@ func _ready() -> void:
 	var err = _scores_config.load(_file_path)
 	# Initially fill top_scores with blanks
 	for i in range(_MAX_SAVES):
-		scores.append(Score.new())
+		scores.append(Score.new(true))
 	
 	if err != OK:
 		pass # Use default blank scores
@@ -61,7 +68,7 @@ func _ready() -> void:
 ## the scores array.
 func load_scores() -> void:
 	for i in range(_MAX_SAVES):
-		scores[i] = _scores_config.get_value("Scores", str(i), Score.new())
+		scores[i] = _scores_config.get_value("Scores", str(i), Score.new(true))
 
 ## Save local top scores into the ConfigFile object and save to default location.
 func save_scores() -> void:
@@ -73,6 +80,17 @@ func save_scores() -> void:
 	
 	if err != OK:
 		print("Error in saving config")
+
+
+## Checks if no scores have been saved yet
+##
+## returns true if no score have yet been saved.
+func no_saved_scores() -> bool:
+	for i in range(_MAX_SAVES):
+		if not scores[i].score_is_blank():
+			return false
+	return true
+
 
 ## Sorts the saved scores in the following order: by score, by playtime
 ## and finally by date achieved
