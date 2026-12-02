@@ -3,8 +3,10 @@ extends Control
 var SCENES = {
 	"title": "res://scenes/main_menu.tscn",
 	"game": "res://scenes/run/run.tscn",
-	"settings": "res://scenes/settings_menu/settings_menu.tscn"
 }
+
+const SETTINGS_MENU = preload("res://scenes/settings_menu/settings_menu.tscn")
+var _settings: Control = null
 
 
 func _ready() -> void:
@@ -26,7 +28,12 @@ func _on_settings_gui_input(event: InputEvent) -> void:
 		and event.button_index == MOUSE_BUTTON_LEFT
 		and event.is_pressed()
 	):
-		transition_scene(SCENES["settings"])
+		_settings = SETTINGS_MENU.instantiate()
+		add_child(_settings)
+		_settings.exit.connect(_on_close_settings)
+
+func _on_close_settings() -> void:
+	_settings.queue_free()
 
 
 func transition_scene(path: String) -> void:
