@@ -6,6 +6,22 @@ extends Node
 ## placeholder scores are put in the global scores array.
 
 const _file_path: String = "user://scores.cfg" ## Default save location
+const _MAX_SAVES: int = 5 ## Only save 5 scores in total
+## Mapping of months to ints
+const _MONTHS = {
+	0: "Jan",
+	1: "Feb",
+	2: "Mar",
+	3: "Apr",
+	4: "May",
+	5: "Jun",
+	6: "Jul",
+	7: "Aug",
+	8: "Sep",
+	9: "Oct",
+	10: "Nov",
+	11: "Dec",
+}
 
 var _scores_config: ConfigFile ## Stores loaded file
 var scores: Array[Score] ## Stores scores to be used in the scoreboard
@@ -33,7 +49,7 @@ func _ready() -> void:
 	_scores_config = ConfigFile.new()
 	var err = _scores_config.load(_file_path)
 	# Initially fill top_scores with blanks
-	for i in range(5):
+	for i in range(_MAX_SAVES):
 		scores.append(Score.new())
 	
 	if err != OK:
@@ -44,16 +60,70 @@ func _ready() -> void:
 ## Take the values saved in the ConfigFile and load them into
 ## the scores array.
 func load_scores() -> void:
-	for i in range(5):
+	for i in range(_MAX_SAVES):
 		scores[i] = _scores_config.get_value("Scores", str(i), Score.new())
 
 ## Save local top scores into the ConfigFile object and save to default location.
 func save_scores() -> void:
 	# set values
-	for i in range(5):
+	for i in range(_MAX_SAVES):
 		_scores_config.set_value("Scores", str(i), scores[i])
 	# save config to file system
 	var err = _scores_config.save(_file_path)
 	
 	if err != OK:
 		print("Error in saving config")
+
+## Sorts the saved scores in the following order: by score, by playtime
+## and finally by date achieved
+func _sort_scores() -> void:
+	scores.sort_custom(_compare_score)
+
+## Compares the score of two scores for sorting
+##
+## score1 - the first score
+## score2 - the second score
+## returns true if score1 is a higher score than score2
+func _compare_score(score1: Score, score2: Score) -> bool:
+	var comp = score1.score - score2.score
+	if comp == 0: # Tie
+		return _compare_playtime(score1, score2)
+	else:
+		return comp > 0 # Higher score goes first
+
+## Compares the playtime of two scores for sorting
+##
+## score1 - the first score
+## score2 - the second score
+## returns true if score2 took less time than score1
+func _compare_playtime(score1: Score, score2: Score) -> bool:
+	var comp = score1.time.naturalnocasecmp_to(score2.time)
+	if comp == 0:
+		return _compare_date(score1, score2)
+	else:
+		return comp < 0 # Less playtime comes first
+
+
+## Compares the date of two scores for sorting
+##
+## score1 - the first score
+## score2 - the second score
+## returns true if score2 was achieved before score1
+func _compare_date(score1: Score, score2: Score) -> bool:
+	var converted1 = _date_to_int(score1.date)
+	var converted2 = _date_to_int(score2.date)
+	return (converted1 - converted2) < 0 # Earlier date comes first
+
+## Convert a date into a string.
+##
+## date - The date to convert
+## returns a number representing YYYYMMDD
+func _date_to_int(date: String) -> int:
+	var parts = date.split(",")
+	
+	var year = parts[1].substr(parts[1].length() - 4)
+	var month = _MONTHS.find_key(parts[0].substr(0, 3))
+	var day = parts[0].substr(4)
+	
+	var formatted = "%s%02d%s" % [year, month, day]
+	return int(formatted)
