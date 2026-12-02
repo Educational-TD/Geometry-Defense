@@ -99,8 +99,10 @@ func _set_focus(list: Array[Button]) -> void:
 			list[i].focus_mode = Control.FOCUS_ALL
 			list[i].focus_neighbor_top = top
 			list[i].focus_neighbor_left = top
+			list[i].focus_previous = top
 			list[i].focus_neighbor_bottom = bottom
 			list[i].focus_neighbor_right = bottom
+			list[i].focus_next = bottom
 
 
 ## Sets up the next keyboard input to be used as a new keybind
