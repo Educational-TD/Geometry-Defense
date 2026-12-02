@@ -9,6 +9,10 @@ signal submit_answer(answer: String)
 func _on_answer_submitted() -> void:
 	submit_answer.emit(Answer.text)
 
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_cancel") and visible:
+		_on_answer_submitted()
+
 func ask_question() -> bool:
 	MenuDarken.show()
 	show()

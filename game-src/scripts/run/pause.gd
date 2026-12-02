@@ -18,8 +18,5 @@ func _on_unpause() -> void:
 
 
 func _input(_event: InputEvent) -> void:
-	if Input.is_action_just_pressed("ui_cancel"):
-		if get_tree().paused:
-			_on_unpause()
-		else:
-			_on_pause()
+	if Input.is_action_just_pressed("ui_cancel") and get_tree().paused:
+		_on_unpause()
