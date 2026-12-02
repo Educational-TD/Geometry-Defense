@@ -2,9 +2,34 @@
 
 [ext_resource type="Script" uid="uid://dp56k3c8dkirs" path="res://scripts/scoreboard/scoreboard.gd" id="1_6nlyo"]
 [ext_resource type="PackedScene" uid="uid://dkqvcap8snwrq" path="res://scenes/menu_background/menu_backgound.tscn" id="1_l7co6"]
+[ext_resource type="PackedScene" uid="uid://cfpvgdjdsvr4l" path="res://scenes/scoreboard/score_card.tscn" id="3_3mbri"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y455q"]
 bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6q72m"]
+bg_color = Color(0.011764706, 0.1254902, 0.14901961, 0.6039216)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqydg"]
+bg_color = Color(0.011764706, 0.1254902, 0.14901961, 0.6039216)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uthj"]
+bg_color = Color(0.011764706, 0.1254902, 0.14901961, 0.6039216)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
 
 [node name="Control" type="Control" unique_id=76972046]
 layout_mode = 3
@@ -81,6 +106,29 @@ text = "Achieved On"
 layout_mode = 2
 size_flags_vertical = 2
 size_flags_stretch_ratio = 4.0
+
+[node name="Score0" parent="MarginContainer/VBoxContainer/Scores" unique_id=1821742613 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6q72m")
+
+[node name="Score1" parent="MarginContainer/VBoxContainer/Scores" unique_id=674428181 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+
+[node name="Score2" parent="MarginContainer/VBoxContainer/Scores" unique_id=417228699 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rqydg")
+
+[node name="Score3" parent="MarginContainer/VBoxContainer/Scores" unique_id=468151240 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+
+[node name="Score4" parent="MarginContainer/VBoxContainer/Scores" unique_id=1388379457 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1uthj")
 
 [node name="Back" type="Label" parent="MarginContainer/VBoxContainer" unique_id=71888445]
 layout_mode = 2
