@@ -32,10 +32,9 @@ class Score:
 	var wave: int ## Wave reached
 	var time: String ## Duration of run
 	var date: String ## Date of run completion
-	var _is_blank: bool ## Indicator if the score exists
+	var _is_blank := true ## Indicator if the score exists
 
 	func _init(
-		blank: bool = false,
 		score: int = 0,
 		wave: int = 0,
 		time: String = "",
@@ -45,7 +44,10 @@ class Score:
 		self.wave = wave
 		self.time = time
 		self.date = date
-		_is_blank = blank
+		
+		# If values have been set this is a real score
+		if score | wave and time and date:
+			_is_blank = false
 
 	## Return true if the score is a placeholder 
 	func score_is_blank() -> bool:
@@ -58,7 +60,7 @@ func _ready() -> void:
 	var err = _scores_config.load(_file_path)
 	# Initially fill top_scores with blanks
 	for i in range(_MAX_SAVES):
-		scores.append(Score.new(true))
+		scores.append(Score.new())
 	
 	if err != OK:
 		pass # Use default blank scores
@@ -70,7 +72,7 @@ func _ready() -> void:
 ## the scores array.
 func load_scores() -> void:
 	for i in range(_MAX_SAVES):
-		scores[i] = _scores_config.get_value("Scores", str(i), Score.new(true))
+		scores[i] = _scores_config.get_value("Scores", str(i), Score.new())
 
 
 ## Save local top scores into the ConfigFile object and save to default location.
@@ -160,9 +162,9 @@ func _compare_date(score1: Score, score2: Score) -> bool:
 func _date_to_int(date: String) -> int:
 	var parts = date.split(",")
 	
-	var year = parts[1].substr(parts[1].length() - 4)
+	var year = int(parts[1].substr(parts[1].length() - 4))
 	var month = _MONTHS.find_key(parts[0].substr(0, 3))
-	var day = parts[0].substr(4)
+	var day = int(parts[0].substr(4))
 	
-	var formatted = "%s%02d%s" % [year, month, day]
+	var formatted = "%04d%02d%02d" % [year, month, day]
 	return int(formatted)
