@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://d8bqlcd4b1rn"]
+
+[ext_resource type="Script" uid="uid://dp56k3c8dkirs" path="res://scripts/scoreboard/scoreboard.gd" id="1_6nlyo"]
+[ext_resource type="PackedScene" uid="uid://dkqvcap8snwrq" path="res://scenes/menu_background/menu_backgound.tscn" id="1_l7co6"]
+[ext_resource type="PackedScene" uid="uid://cfpvgdjdsvr4l" path="res://scenes/scoreboard/score_card.tscn" id="3_3mbri"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y455q"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6q72m"]
+bg_color = Color(0.011764706, 0.1254902, 0.14901961, 0.6039216)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rqydg"]
+bg_color = Color(0.011764706, 0.1254902, 0.14901961, 0.6039216)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1uthj"]
+bg_color = Color(0.011764706, 0.1254902, 0.14901961, 0.6039216)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="Control" type="Control" unique_id=76972046]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6nlyo")
+
+[node name="MenuBackground" parent="." unique_id=164930175 instance=ExtResource("1_l7co6")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=825624971]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 180
+theme_override_constants/margin_top = 120
+theme_override_constants/margin_right = 180
+theme_override_constants/margin_bottom = 60
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=503667522]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1989059720]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+size_flags_stretch_ratio = 1.5
+text = "Hall of Fame"
+horizontal_alignment = 1
+
+[node name="Columns" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=37355243]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_styles/panel = SubResource("StyleBoxFlat_y455q")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/Columns" unique_id=1613956265]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 0
+size_flags_stretch_ratio = 0.0
+
+[node name="Index" type="Label" parent="MarginContainer/VBoxContainer/Columns/HBoxContainer" unique_id=798692834]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Rank"
+
+[node name="Score" type="Label" parent="MarginContainer/VBoxContainer/Columns/HBoxContainer" unique_id=2073124692]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Score"
+
+[node name="Wave" type="Label" parent="MarginContainer/VBoxContainer/Columns/HBoxContainer" unique_id=1924465298]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Wave Reached"
+
+[node name="Time" type="Label" parent="MarginContainer/VBoxContainer/Columns/HBoxContainer" unique_id=1152554149]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Playtime"
+
+[node name="Date" type="Label" parent="MarginContainer/VBoxContainer/Columns/HBoxContainer" unique_id=810291726]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Achieved On"
+
+[node name="Scores" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1288315523]
+layout_mode = 2
+size_flags_vertical = 2
+size_flags_stretch_ratio = 4.0
+
+[node name="Score0" parent="MarginContainer/VBoxContainer/Scores" unique_id=1821742613 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6q72m")
+
+[node name="Score1" parent="MarginContainer/VBoxContainer/Scores" unique_id=674428181 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+
+[node name="Score2" parent="MarginContainer/VBoxContainer/Scores" unique_id=417228699 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rqydg")
+
+[node name="Score3" parent="MarginContainer/VBoxContainer/Scores" unique_id=468151240 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+
+[node name="Score4" parent="MarginContainer/VBoxContainer/Scores" unique_id=1388379457 instance=ExtResource("3_3mbri")]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1uthj")
+
+[node name="Back" type="Label" parent="MarginContainer/VBoxContainer" unique_id=71888445]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+focus_mode = 2
+mouse_filter = 0
+text = "Back"
+
+[connection signal="gui_input" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_gui_input"]
