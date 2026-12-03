@@ -48,7 +48,7 @@ class Score:
 	## Return true if the score is a placeholder 
 	func score_is_blank() -> bool:
 		# If values have been set this is a real score
-		if score | wave and time and date:
+		if score and wave and time and date:
 			return false
 		else:
 			return true

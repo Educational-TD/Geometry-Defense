@@ -1,4 +1,6 @@
 extends GutTest
+## Script for testing all setting changes
+
 
 ## Saves a new volume value to file and checks if the change persists
 ## after loading the settings from config again.
