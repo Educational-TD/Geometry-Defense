@@ -54,7 +54,8 @@ func _on_scoreboard_gui_input(event: InputEvent) -> void:
 # Credits inputEvent function to bring user to credit scene when credits is pressed	
 func _on_credits_gui_input(event: InputEvent) -> void:
 	if (
-		event is InputEventMouseButton 
+		Input.is_action_just_pressed("ui_accept")
+		or event is InputEventMouseButton 
 		and event.button_index == MOUSE_BUTTON_LEFT
 		and event.is_pressed()
 	):
