@@ -62,8 +62,7 @@
 {}
 {}{}
 \tikzumlset{
-	fill package=gray!5,
-    fill class=white,
+    fill=white,
 	font=\scriptsize,
 	usecase/style/.style={text width=2cm}
 }
@@ -75,55 +74,58 @@
     \vspace{.8cm}
     \hspace{-1.5cm}
     \begin{tikzpicture}[every node/.style={font=\scriptsize}]
-        \begin{umlpackage}{Tower Defense}
+        \begin{umlpackage}{Geometry Defense}
             \umlclass[x=0, y=0]{Game}
                 {
-                  + highScores: int[]
+                  + high\_scores: int[]
                 }
                 {
-                   + rollCredits() \\
-                   + startRun(map: Map, \\
-                   \qquad difficulty: Difficulty) \\
-                   + finishRun()
+                   + roll\_credits() \\
+                   + start\_run(difficulty: Difficulty) \\
+                   + finish\_run()
                 }
-            \umlclass[x=6, y=0]{Settings}
+            \umlclass[x=7, y=0]{Settings}
                 {
                     + keybinds: dict[String, String] \\
                     + volume: float \\
                     + difficulty: Difficulty
                 }
                 {
-                    / hasKeybindConflict(key: String): bool
+                    / has\_keybind\_conflict(key: String): bool
                 }
             \umlunicompo[geometry=--, mult1=1]{Game}{Settings}
-            \umlenum[x=11, y=-1]{Difficulty}
+            \node [fill=gray!5, inner sep=1pt] at (3.3, 0) {Stores};
+            \umlenum[x=13, y=-1]{Difficulty}
                 {
                     + GRADE\_6 \\
                     + GRADE\_7 \\
                     + GRADE\_8
                 }{}
             \umlassoc{Settings}{Difficulty}
+            \node [fill=gray!5, inner sep=1pt, rotate=-7] at (11,-0.67) {Is Setting};
             \umlclass[x=1, y=-4]{Run}
                 {
                     - phase: WavePhase \\
                     + wave: int \\
-                    + gameTime: Time \\
-                    + isPaused: bool \\
+                    + game\_time: Time \\
+                    + is\_paused: bool \\
                     + health: int
                 }
                 {
-                    + advancePhase()
+                    + advance\_phase()
                 }
             \umlunicompo[geometry=|-|, mult1=1, pos1=0.5]{Game}{Run}
-            \umlenum[x=5, y=-3.5]{WavePhase}
+            \node [fill=gray!5, inner sep=1pt] at (1,-2) {Has Gameplay Loop Of};
+            \umlenum[x=7, y=-3.5]{WavePhase}
                 {
                     + REST \\
                     + ATTACK
                 }{}
             \umlassoc{Run}{WavePhase}
+            \node [fill=gray!5, inner sep=1pt, rotate=4] at (4.2,-3.75) {Operates Through};
             \umlclass[x=11, y=-4.5]{Question}
                 {
-                    - expectedAnswer: String \\
+                    - expected\_answer: String \\
                     + prompt: String \\
                     + difficulty: Difficulty
                 }
@@ -131,15 +133,17 @@
                     + answer(response: String): bool
                 }
             \umlassoc{Question}{Difficulty}
+            \node [fill=gray!5, inner sep=1pt] at (12,-2.75) {Is Classified By};
             \umlclass[x=5.5, y=-8]{Map}
                 {
                     + path: Vec2[]
                 }
                 {
-                    + spawnEnemy(): Enemy
+                    + spawn\_enemy(): Enemy
                 }
             \umlunicompo[geometry=|-|, mult1=1, pos1=0.5, mult2=1, pos2=2.5]{Run}{Map}
-            \umlenum[x=14, y=-8]{TowerAttributes}
+            \node [fill=gray!5, inner sep=1pt] at (3.5,-6) {Is Played On};
+            \umlenum[x=14.3, y=-8]{TowerAttributes}
                 {
                     + DAMAGE \\
                     + FIRE\_RATE \\
@@ -148,12 +152,14 @@
             \umlclass[x=-0.2, y=-14.3]{Projectile}
                 {
                     - position: Vec2 \\
-                    - velocity: Vec2
+                    - velocity: Vec2 \\
+                    - damage: int
                 }
                 {
-                    + isColliding(target: Enemy): bool
+                    + is\_colliding(target: Enemy): bool
                 }
             \umlunicompo[geometry=-|, mult1=1, pos1=0.05, mult2=*, pos2=1.95]{Map}{Projectile}
+            \node [fill=gray!5, inner sep=1pt] at (-0.25,-10) {Freely Travels Across};
             \umlclass[x=5.5, y=-12]{Enemy}
                 {
                     - speed: float \\
@@ -162,6 +168,7 @@
                 }{}
             \umlunicompo[mult1=1, mult2=*]{Map}{Enemy}
             \umluniassoc{Projectile}{Enemy}
+            \node [fill=gray!5, inner sep=1pt] at (5.5,-10) {Travels Along Path};
             \node [fill=gray!5, inner sep=1pt, rotate=22] at (3.2, -12.9) {Damages};
             \umlclass[x=12.5, y=-14.3]{Tower}
                 {
@@ -171,16 +178,18 @@
                 }
                 {
                     + shoot(target: Enemy): Projectile \\
-                    + upgradeTower(attribute: TowerAttributes): bool
+                    + upgrade\_tower(attribute: TowerAttributes): bool
                 }
             \umlunicompo[geometry=-|, anchor2=150, mult1=1, pos1=0.3, mult2=*, pos2=1.9]{Map}{Tower}
             \umluniassoc{Tower}{Enemy}
+            \node [fill=gray!5, inner sep=1pt] at (10,-10) {Contains};
             \node [fill=gray!5, inner sep=1pt, rotate=-16] at (8, -12.8) {Targets};
             \umluniassoc[geometry=--, anchors=-180 and 0]{Tower}{Projectile}
             \node [fill=gray!5, inner sep=1pt] at (6,-14.3) {Fires};
             \umluniassoc[anchors=135 and -90, pos1=0.5]{Tower}{Question}
-            \node [fill=gray!5, inner sep=1pt] at (11,-9) {Asks};
+            \node [fill=gray!5, inner sep=1pt] at (11,-7) {Asks When Upgrading};
             \umlassoc[geometry=-|]{Tower}{TowerAttributes}
+            \node [fill=gray!5, inner sep=1pt] at (14,-11) {Is Upgradable Attributes For};
         \end{umlpackage}
     \end{tikzpicture}
 \end{document}
