@@ -2,7 +2,7 @@ extends GutTest
 
 ## Saves a new volume value to file and checks if the change persists
 ## after loading the settings from config again.
-func test_saving_volume_change():
+func test_saving_volume_change() -> void:
 	var old_volume := Settings.volume
 	var new_volume: float
 	if old_volume == 0:
@@ -18,7 +18,7 @@ func test_saving_volume_change():
 
 ## Saves a new difficulty value to file and checks if the change persists
 ## after loading the settings from config again.
-func test_saving_difficulty_change():
+func test_saving_difficulty_change() -> void:
 	var old_diff := Settings.difficulty
 	var new_diff: Settings.Difficulty
 	if (
@@ -37,7 +37,7 @@ func test_saving_difficulty_change():
 
 ## Saves a new keybind for the damage_upgrade action and checks if the change
 ## persists after loading the settings from config again.
-func test_saving_keybind_change():
+func test_saving_keybind_change() -> void:
 	var dmg := "upgrade_damage"
 	var old_keybind := Settings.keybinds[dmg]
 	var new_keybind: String
