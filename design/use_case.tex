@@ -63,8 +63,7 @@
 {}
 {}{}
 \tikzumlset{
-	fill system=gray!5,
-	fill usecase=white,
+	fill=white,
 	font=\scriptsize,
 	usecase/style/.style={text width=2cm}
 }
@@ -77,7 +76,7 @@
 	\begin{tikzpicture}
 		\umlactor[x=-1.5, y=11]{Player}
 		
-		\begin{umlsystem}[x=2, y=5]{Game}
+		\begin{umlsystem}[x=2, y=5]{Geometry Defense}
 			\umlusecase[name=credits, x=0, y=-2.5]{View Credits}
 			\umlassoc{Player}{credits}
 			
@@ -93,26 +92,18 @@
 			\umlusecase[name=keybinds, x=6.5, y=1]{Change Keybinds}
 			\umlextend{keybinds}{settings}
 			
+			\umlusecase[name=kbconflict, x=11, y=0]{Has Keybind Conflict}
+			\umlextend{kbconflict}{keybinds}
+			
 			\umlusecase[name=volume, x=6.5, y=-1]{Change Volume}
 			\umlextend{volume}{settings}
-			
-			\umlusecase[name=volumeup, x=11, y=0]{Volume Up}
-			\umlextend{volumeup}{volume}
-			
-			\umlusecase[name=volumedown, x=11, y=-2]{Volume Down}
-			\umlextend{volumedown}{volume}
-			
-			\umlusecase[name=map, x=0.4, y=8.6]{Choose Map}
-			\umlassoc{Player}{map}
 			
 			\umlusecase[name=start, x=4.8, y=9.3]{Start Run}
 			\umlassoc{Player}{start}
 			\umlinclude{start}{difficulty}
-			\umlinclude{start}{map}
 			
-			\umlusecase[name=pause, x=3.5, y=5.5]{Pause Run}
+			\umlusecase[name=pause, x=4.0, y=5.5]{Pause Run}
 			\umlassoc{Player}{pause}
-			\umlinclude{pause}{settings}
 			\umlinclude{pause}{start}
 			
 			\umlusecase[name=resume, x=0, y=4.5]{Resume Run}
@@ -123,7 +114,7 @@
 			\umlassoc{Player}{quit}
 			\umlinclude{quit}{pause}
 			
-			\umlusecase[name=advance, x=0.4, y=10.6]{Start \\Defense Stage}
+			\umlusecase[name=advance, x=0.4, y=10.4]{Start \\Defense Stage}
 			\umlassoc{Player}{advance}
 			\umlinclude{advance}{start}
 			
