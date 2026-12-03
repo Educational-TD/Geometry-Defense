@@ -1,6 +1,8 @@
 extends Control
 ## This script handles all player interaction within the settings menu
 
+signal exit()
+
 var _difficulty_change := false
 var _volume_change := false
 var _keybind_change := false
@@ -29,7 +31,7 @@ func _input(_event: InputEvent) -> void:
 		elif changes.size() > 0:
 			spawn_confirmation(changes)
 		else:
-			_back_to_title()
+			exit.emit()
 
 
 ## Compares settings node values with currently saved settings.
@@ -62,11 +64,6 @@ func spawn_confirmation(changes: PackedStringArray) -> void:
 	save.call_deferred("grab_focus")
 
 
-## Change the scene back to the title menu
-func _back_to_title() -> void:
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-
-
 ## Handler for when the player clicks the 'Save' button
 func _on_save_label_gui_input(event: InputEvent) -> void:
 	if (
@@ -76,7 +73,7 @@ func _on_save_label_gui_input(event: InputEvent) -> void:
 		and event.is_pressed()
 	):
 		Settings.save_user_config()
-		_back_to_title()
+		exit.emit()
 
 
 ## Handler for when player clicks the 'Back' button
@@ -91,4 +88,4 @@ func _on_back_label_gui_input(event: InputEvent) -> void:
 		if changes.size() > 0:
 			spawn_confirmation(changes)
 		else:
-			_back_to_title()
+			exit.emit()

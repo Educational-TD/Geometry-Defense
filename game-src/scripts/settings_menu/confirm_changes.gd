@@ -17,8 +17,8 @@ func _on_save_gui_input(event: InputEvent) -> void:
 		and event.is_pressed()
 	):
 		Settings.save_user_config()
-		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 		confirmation_popup.visible = false
+		owner.exit.emit()
 
 
 ## Does not save unchanged settings and changes scene back to menu
@@ -30,5 +30,5 @@ func _on_dont_save_gui_input(event: InputEvent) -> void:
 		and event.is_pressed()
 	):
 		Settings.load_from_config() # Reset Settings attributes
-		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 		confirmation_popup.visible = false
+		owner.exit.emit()

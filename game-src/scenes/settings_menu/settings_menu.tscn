@@ -23,6 +23,7 @@ shadow_color = Color(0, 0, 0, 0.12900001)
 shadow_size = 2
 
 [node name="Control" type="Control" unique_id=800033000]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
