@@ -126,20 +126,22 @@ func no_saved_scores() -> bool:
 ## Attempts to save a new score by comparing it to the current top 5 scores
 ##
 ## new_score - The new score to be compared
-func save_new_score(new_score: Score) -> void:
-	var score_saved := false
+## returns the index where the score was saved or -1 if it was not a top 5 score
+func save_new_score(new_score: Score) -> int:
+	var score_saved := -1
 	for i in range(_MAX_SAVES):
 		if scores[i].score_is_blank() or _compare_score(new_score, scores[i]):
 			if _total_saved != _MAX_SAVES:
 				scores.insert(i, new_score)
 			else:
 				scores[i] = new_score
-			score_saved = true
+			score_saved = i
 			_total_saved += 1
+			# Quickly save scores to file if the new_score is a top 5
+			save_scores()
 			break
-	# Quickly save scores to file if the new_score is a top 5
-	if score_saved:
-		save_scores()
+	return score_saved
+	
 
 
 ## Sorts the saved scores in the following order: by score, by playtime
