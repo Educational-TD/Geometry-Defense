@@ -32,7 +32,7 @@ class Score:
 	var wave: int ## Wave reached
 	var time: String ## Duration of run
 	var date: String ## Date of run completion
-	var _is_blank: bool = true ## Indicator if the score exists
+	var _is_blank: bool ## Indicator if the score exists
 
 	func _init(
 		blank: bool = false,
@@ -51,6 +51,7 @@ class Score:
 	func score_is_blank() -> bool:
 		return _is_blank
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_scores_config = ConfigFile.new()
@@ -64,11 +65,13 @@ func _ready() -> void:
 	else:
 		load_scores() # Get current settings
 
+
 ## Take the values saved in the ConfigFile and load them into
 ## the scores array.
 func load_scores() -> void:
 	for i in range(_MAX_SAVES):
 		scores[i] = _scores_config.get_value("Scores", str(i), Score.new(true))
+
 
 ## Save local top scores into the ConfigFile object and save to default location.
 func save_scores() -> void:
@@ -92,10 +95,26 @@ func no_saved_scores() -> bool:
 	return true
 
 
+## Attempts to save a new score by comparing it to the current top 5 scores
+##
+## new_score - The new score to be compared
+func save_new_score(new_score: Score) -> void:
+	var score_saved := false
+	for i in range(_MAX_SAVES):
+		if scores[i].score_is_blank() or _compare_score(new_score, scores[i]):
+			scores[i] = new_score
+			score_saved = true
+			break
+	# Quickly save scores to file if the new_score is a top 5
+	if score_saved:
+		save_scores()
+
+
 ## Sorts the saved scores in the following order: by score, by playtime
 ## and finally by date achieved
 func _sort_scores() -> void:
 	scores.sort_custom(_compare_score)
+
 
 ## Compares the score of two scores for sorting
 ##
@@ -108,6 +127,7 @@ func _compare_score(score1: Score, score2: Score) -> bool:
 		return _compare_playtime(score1, score2)
 	else:
 		return comp > 0 # Higher score goes first
+
 
 ## Compares the playtime of two scores for sorting
 ##
@@ -131,6 +151,7 @@ func _compare_date(score1: Score, score2: Score) -> bool:
 	var converted1 = _date_to_int(score1.date)
 	var converted2 = _date_to_int(score2.date)
 	return (converted1 - converted2) < 0 # Earlier date comes first
+
 
 ## Convert a date into a string.
 ##
