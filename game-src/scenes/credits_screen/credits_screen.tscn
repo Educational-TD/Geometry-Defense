@@ -102,7 +102,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 mouse_filter = 0
-text = "Github Pages Wesite Hosting"
+text = "Github Pages Website Hosting"
 
 [node name="ref_2" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=1231509312]
 layout_mode = 2
@@ -124,6 +124,13 @@ size_flags_horizontal = 4
 size_flags_vertical = 6
 mouse_filter = 0
 text = "Kenney's Pirate Pack (CC0)"
+
+[node name="ref_6" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=229626340]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Kenney's UI Pack - Adventure (CC0)"
 
 [node name="ref_5" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=1045268637]
 layout_mode = 2
