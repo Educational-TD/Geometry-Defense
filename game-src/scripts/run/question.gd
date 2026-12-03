@@ -11,6 +11,7 @@ func _on_answer_submitted() -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_cancel") and visible:
+		accept_event()
 		_on_answer_submitted()
 
 func ask_question() -> bool:
