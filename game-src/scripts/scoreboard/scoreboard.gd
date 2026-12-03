@@ -8,12 +8,13 @@ const ScoreCard = preload("res://scripts/scoreboard/score_card.gd")
 func _ready() -> void:
 	display_scores()
 
-
+# Goes back to main menu if escape it pressed
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 
+## Handles taking the saved score data and filling in the placeholder scorecards
 func display_scores() -> void:
 	var score_cards = displayed_scores.get_children()
 	for i in range(SavedScores._MAX_SAVES):
@@ -24,9 +25,9 @@ func display_scores() -> void:
 			continue
 
 		card.fill_card(i+1,score)
-		card.visible = true
 
 
+## Handler the back button interaction, sends the scene back to main menu
 func _on_back_gui_input(event: InputEvent) -> void:
 	if (
 		Input.is_action_just_pressed("ui_accept")
