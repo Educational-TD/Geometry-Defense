@@ -28,7 +28,7 @@ func test_saving_difficulty_change() -> void:
 		new_diff = Settings.Difficulty.GRADE_7
 	else:
 		new_diff = Settings.Difficulty.GRADE_6
-	
+
 	Settings.difficulty = new_diff
 	Settings.save_user_config() # Save after changing difficulty
 	Settings.difficulty = old_diff

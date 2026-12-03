@@ -24,6 +24,7 @@ const _MONTHS = {
 }
 
 var _scores_config: ConfigFile ## Stores loaded file
+var _total_saved := 0 ## Keeps track of the number of saved scores
 var scores: Array[Score] ## Stores scores to be used in the scoreboard
 
 ## The Score class serves as a simple data class.
@@ -32,7 +33,6 @@ class Score:
 	var wave: int ## Wave reached
 	var time: String ## Duration of run
 	var date: String ## Date of run completion
-	var _is_blank := true ## Indicator if the score exists
 
 	func _init(
 		score: int = 0,
@@ -44,14 +44,28 @@ class Score:
 		self.wave = wave
 		self.time = time
 		self.date = date
-		
-		# If values have been set this is a real score
-		if score | wave and time and date:
-			_is_blank = false
 
 	## Return true if the score is a placeholder 
 	func score_is_blank() -> bool:
-		return _is_blank
+		# If values have been set this is a real score
+		if score | wave and time and date:
+			return false
+		else:
+			return true
+		
+	func _serialize() -> Dictionary[String, String]:
+		return {
+			"score": str(score),
+			"wave": str(wave),
+			"time": time,
+			"date": date,
+		}
+	
+	func _deserialize(data: Dictionary[String, String]) -> void:
+		score = int(data["score"])
+		wave = int(data["wave"])
+		time = data["time"]
+		date = data["date"]
 
 
 # Called when the node enters the scene tree for the first time.
@@ -71,18 +85,30 @@ func _ready() -> void:
 ## Take the values saved in the ConfigFile and load them into
 ## the scores array.
 func load_scores() -> void:
+	_total_saved = 0
+
 	for i in range(_MAX_SAVES):
-		scores[i] = _scores_config.get_value("Scores", str(i), Score.new())
+		# Get serialized saved data
+		var data: Dictionary
+		data = _scores_config.get_value("Scores", str(i), {"score":"null"})
+
+		scores[i] = Score.new()
+		if data["score"] != "null":
+			scores[i]._deserialize(data) # Build new object
+			if not scores[i].score_is_blank():
+				_total_saved += 1
 
 
 ## Save local top scores into the ConfigFile object and save to default location.
 func save_scores() -> void:
-	# set values
 	for i in range(_MAX_SAVES):
-		_scores_config.set_value("Scores", str(i), scores[i])
-	# save config to file system
+		# Save object as serialized data
+		var data: Dictionary
+		data = scores[i]._serialize()
+		_scores_config.set_value("Scores", str(i), data)
+
+	# Save config to file system
 	var err = _scores_config.save(_file_path)
-	
 	if err != OK:
 		print("Error in saving config")
 
@@ -104,8 +130,12 @@ func save_new_score(new_score: Score) -> void:
 	var score_saved := false
 	for i in range(_MAX_SAVES):
 		if scores[i].score_is_blank() or _compare_score(new_score, scores[i]):
-			scores[i] = new_score
+			if _total_saved != _MAX_SAVES:
+				scores.insert(i, new_score)
+			else:
+				scores[i] = new_score
 			score_saved = true
+			_total_saved += 1
 			break
 	# Quickly save scores to file if the new_score is a top 5
 	if score_saved:
