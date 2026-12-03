@@ -6,7 +6,7 @@ var test_enemy: Enemy
 
 
 ## Instatiate an enemy before each test
-func before_each():
+func before_each() -> void:
 	test_enemy = autofree(Enemy.new())
 
 
