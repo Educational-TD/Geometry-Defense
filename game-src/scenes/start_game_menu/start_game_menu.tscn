@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://2fu52k4085sa"]
+
+[ext_resource type="Script" uid="uid://maw1bh8oqhvr" path="res://scripts/start_game_menu.gd" id="1_cr4xl"]
+[ext_resource type="PackedScene" uid="uid://dkqvcap8snwrq" path="res://scenes/menu_background/menu_backgound.tscn" id="2_4c2b6"]
+
+[node name="StartGameMenu" type="Control" unique_id=1970173582]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cr4xl")
+
+[node name="MenuBackground" parent="." unique_id=164930175 instance=ExtResource("2_4c2b6")]
+layout_mode = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=409755034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=989103080]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1819848640]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 42
+text = "Select Difficulty"
+horizontal_alignment = 1
+
+[node name="Grade6" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1008654294]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 25
+text = "	Grade 6"
+
+[node name="Grade7" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1175358738]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 25
+text = "	Grade 7"
+
+[node name="Grade8" type="Button" parent="CenterContainer/VBoxContainer" unique_id=365863052]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 25
+text = "Grade 8"
+
+[node name="Back" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1969138100]
+layout_mode = 2
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 25
+text = "Back"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Grade6" to="." method="_on_grade_6_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Grade7" to="." method="_on_grade_7_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Grade8" to="." method="_on_grade_8_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

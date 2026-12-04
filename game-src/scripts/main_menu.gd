@@ -3,6 +3,7 @@ extends Control
 var SCENES = {
 	"title": "res://scenes/main_menu.tscn",
 	"game": "res://scenes/run/run.tscn",
+	"start_game": "res://scenes/start_game_menu/start_game_menu.tscn",
 	"settings": "res://scenes/settings_menu/settings_menu.tscn",
 	"scoreboard": "res://scenes/scoreboard/scoreboard.tscn",
 	"credits": "res://scenes/credits_screen/credits_screen.tscn",
@@ -22,7 +23,7 @@ func _on_new_game_gui_input(event: InputEvent) -> void:
 		and event.button_index == MOUSE_BUTTON_LEFT
 		and event.is_pressed()
 	):
-		transition_scene(SCENES["game"])
+		transition_scene(SCENES["start_game"])
 
 func _on_settings_gui_input(event: InputEvent) -> void:
 	if (
