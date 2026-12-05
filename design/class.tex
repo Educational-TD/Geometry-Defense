@@ -77,7 +77,7 @@
         \begin{umlpackage}{Geometry Defense}
             \umlclass[x=0, y=0]{Game}
                 {
-                  + high\_scores: int[]
+                  + high\_scores: HighScore[]
                 }
                 {
                    + roll\_credits() \\
@@ -103,10 +103,21 @@
                 }{}
             \umlassoc{Settings}{Difficulty}
             \node [fill=gray!5, inner sep=1pt, rotate=-7] at (11,-0.67) {Is Setting};
-            \umlclass[x=1, y=-4]{Run}
+             \umlclass[x=6.4, y=-3]{HighScore}
+            {
+            	+ wave\_reached: int, \\
+            	+ playtime: Time, \\
+            	+ date\_achieved: Time
+            }
+            {
+            	/ get\_score()
+            }
+            \umlunicompo[geometry=|-, anchors=-35 and 167, mult1=1]{Game}{HighScore}
+            \node [fill=gray!5, inner sep=1pt] at (3.15,-2.55) {Persistently Saves};
+            \umlclass[x=-1, y=-4]{Run}
                 {
                     - phase: WavePhase \\
-                    + wave: int \\
+                    + current\_wave: int \\
                     + game\_time: Time \\
                     + is\_paused: bool \\
                     + health: int
@@ -114,18 +125,18 @@
                 {
                     + advance\_phase()
                 }
-            \umlunicompo[geometry=|-|, mult1=1, pos1=0.5]{Game}{Run}
-            \node [fill=gray!5, inner sep=1pt] at (1,-2) {Has Gameplay Loop Of};
-            \umlenum[x=7, y=-3.5]{WavePhase}
+            \umlunicompo[geometry=|-|, anchors=-128 and 90, mult1=1, pos1=0.5]{Game}{Run}
+            \node [fill=gray!5, inner sep=1pt] at (-1,-1.95) {Has Gameplay Loop Of};
+            \umlenum[x=3, y=-4.5]{WavePhase}
                 {
                     + REST \\
-                    + ATTACK
+                    + DEFENSE
                 }{}
             \umlassoc{Run}{WavePhase}
-            \node [fill=gray!5, inner sep=1pt, rotate=4] at (4.2,-3.75) {Operates Through};
+            \node [fill=gray!5, inner sep=1pt, rotate=-6] at (1.23,-4.3) {Loops};
             \umlclass[x=11, y=-4.5]{Question}
                 {
-                    - expected\_answer: String \\
+                    + expected\_answer: String \\
                     + prompt: String \\
                     + difficulty: Difficulty
                 }
@@ -136,7 +147,7 @@
             \node [fill=gray!5, inner sep=1pt] at (12,-2.75) {Is Classified By};
             \umlclass[x=5.5, y=-8]{Map}
                 {
-                    + path: Vec2[]
+                    + path: Vector2[]
                 }
                 {
                     + spawn\_enemy(): Enemy
@@ -151,8 +162,8 @@
                 }{}
             \umlclass[x=-0.2, y=-14.3]{Projectile}
                 {
-                    - position: Vec2 \\
-                    - velocity: Vec2 \\
+                    - position: Vector2 \\
+                    - velocity: Vector2 \\
                     - damage: int
                 }
                 {
@@ -163,7 +174,7 @@
             \umlclass[x=5.5, y=-12]{Enemy}
                 {
                     - speed: float \\
-                    + location: float \\
+                    + progress: float \\
                     + health: int
                 }{}
             \umlunicompo[mult1=1, mult2=*]{Map}{Enemy}
