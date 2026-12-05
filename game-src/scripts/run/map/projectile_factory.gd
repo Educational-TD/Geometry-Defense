@@ -28,4 +28,4 @@ func _on_tower_fire(tower: Control) -> void:
 	add_child(proj) # TODO: Delete projectiles when they get too far away
 	
 	tower.get_node("TowerGraphics").rotation = atan2(delta.y, delta.x)
-	successful_fire.emit(tower)
+	#successful_fire.emit(tower)

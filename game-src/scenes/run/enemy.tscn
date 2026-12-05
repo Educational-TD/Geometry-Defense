@@ -5,3 +5,7 @@
 [node name="Enemy" type="PathFollow2D" unique_id=48614933]
 loop = false
 script = ExtResource("1_7p1mj")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=4876996]
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D" unique_id=554446331]
