@@ -7,8 +7,10 @@ extends PathFollow2D
 @export var width: int = 5
 
 @onready var collision_detection: CollisionPolygon2D = $Area2D/CollisionShape2D
+@onready var enemy_area: Area2D = $Area2D
 var health: int = 10
 var _points: PackedVector2Array
+
 
 func _ready() -> void:
 	_points = get_regular_polygon(sides)
@@ -22,7 +24,14 @@ func get_regular_polygon(sides: int) -> PackedVector2Array:
 
 func _setup_enemy() -> void:
 	collision_detection.polygon = _points
+	enemy_area.area_entered.connect(_on_projectile_hit)
 	queue_redraw()
+
+
+func _on_projectile_hit(projectile: Area2D) -> void:
+	print("Hit for %d" % projectile.damage)
+	projectile.queue_free()
+	queue_free()
 
 func _draw() -> void:
 	draw_polyline(_points, color, width)

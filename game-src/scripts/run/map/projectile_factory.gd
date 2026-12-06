@@ -23,6 +23,7 @@ func _on_tower_fire(tower: Control) -> void:
 	
 	var delta = closest_enemy.position - tower.position # TODO: Make towers lead their shots
 	var proj = projectile.instantiate()
+	proj.damage = tower.damage
 	proj.position = tower.position
 	proj.velocity = PROJECTILE_SPEED * delta.normalized()
 	add_child(proj) # TODO: Delete projectiles when they get too far away
