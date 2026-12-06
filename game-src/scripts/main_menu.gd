@@ -5,6 +5,7 @@ var SCENES = {
 	"game": "res://scenes/run/run.tscn",
 	"settings": "res://scenes/settings_menu/settings_menu.tscn",
 	"scoreboard": "res://scenes/scoreboard/scoreboard.tscn",
+	"credits": "res://scenes/credits_screen/credits_screen.tscn",
 }
 
 const SETTINGS_MENU = preload("res://scenes/settings_menu/settings_menu.tscn")
@@ -59,4 +60,4 @@ func _on_credits_gui_input(event: InputEvent) -> void:
 		and event.button_index == MOUSE_BUTTON_LEFT
 		and event.is_pressed()
 	):
-		get_tree().change_scene_to_file("res://scenes/credits_screen/credits_screen.tscn")
+		transition_scene(SCENES["credits"])

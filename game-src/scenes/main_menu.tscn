@@ -85,7 +85,6 @@ focus_neighbor_top = NodePath("../Settings")
 focus_neighbor_bottom = NodePath("../Credits")
 text = "Scoreboard"
 
-
 [node name="Credits" type="Button" parent="MarginContainer/VBoxContainer/MenuOptions" unique_id=1910452856]
 custom_minimum_size = Vector2(95, 0)
 layout_mode = 2
@@ -99,4 +98,3 @@ text = "Credits"
 [connection signal="gui_input" from="MarginContainer/VBoxContainer/MenuOptions/Settings" to="." method="_on_settings_gui_input"]
 [connection signal="gui_input" from="MarginContainer/VBoxContainer/MenuOptions/Scoreboard" to="." method="_on_scoreboard_gui_input"]
 [connection signal="gui_input" from="MarginContainer/VBoxContainer/MenuOptions/Credits" to="." method="_on_credits_gui_input"]
-
