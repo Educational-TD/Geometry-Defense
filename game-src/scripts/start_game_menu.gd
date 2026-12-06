@@ -4,6 +4,10 @@ extends Control
 func _ready() -> void:
 	$CenterContainer/VBoxContainer/Grade6.grab_focus()
 
+func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+		
 func _start_game(difficulty: Settings.Difficulty) -> void:
 	Settings.difficulty = difficulty
 	Settings.save_user_config()
