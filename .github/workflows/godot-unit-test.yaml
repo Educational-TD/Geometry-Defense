@@ -1,0 +1,40 @@
+
+name: Godot Unit Tests
+
+# Run test on PRs that target main
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      # Image contains appropriate Godot version
+      image: ghcr.io/educational-td/geometry-defense:latest
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+    # Fetch repo and pull git lfs
+    - uses: actions/checkout@v4
+      with:
+        lfs: true
+    # Setup godot project
+    - name: Import project
+      run: godot --headless --path "./game-src" --import --quit
+    # Run the tests
+    - name: Run Tests
+      run: |
+        godot \
+          --headless \
+          -d \
+          --path "./game-src" \
+          -s addons/gut/gut_cmdln.gd \
+          -gconfig=.gutconfig.json \
+          -gcompact_mode \
+          -gexit

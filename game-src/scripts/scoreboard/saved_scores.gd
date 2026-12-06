@@ -24,6 +24,7 @@ const _MONTHS = {
 }
 
 var _scores_config: ConfigFile ## Stores loaded file
+var _total_saved := 0 ## Keeps track of the number of saved scores
 var scores: Array[Score] ## Stores scores to be used in the scoreboard
 
 ## The Score class serves as a simple data class.
@@ -32,10 +33,8 @@ class Score:
 	var wave: int ## Wave reached
 	var time: String ## Duration of run
 	var date: String ## Date of run completion
-	var _is_blank: bool ## Indicator if the score exists
 
 	func _init(
-		blank: bool = false,
 		score: int = 0,
 		wave: int = 0,
 		time: String = "",
@@ -45,11 +44,28 @@ class Score:
 		self.wave = wave
 		self.time = time
 		self.date = date
-		_is_blank = blank
 
 	## Return true if the score is a placeholder 
 	func score_is_blank() -> bool:
-		return _is_blank
+		# If values have been set this is a real score
+		if score and wave and time and date:
+			return false
+		else:
+			return true
+		
+	func _serialize() -> Dictionary[String, String]:
+		return {
+			"score": str(score),
+			"wave": str(wave),
+			"time": time,
+			"date": date,
+		}
+	
+	func _deserialize(data: Dictionary[String, String]) -> void:
+		score = int(data["score"])
+		wave = int(data["wave"])
+		time = data["time"]
+		date = data["date"]
 
 
 # Called when the node enters the scene tree for the first time.
@@ -58,7 +74,7 @@ func _ready() -> void:
 	var err = _scores_config.load(_file_path)
 	# Initially fill top_scores with blanks
 	for i in range(_MAX_SAVES):
-		scores.append(Score.new(true))
+		scores.append(Score.new())
 	
 	if err != OK:
 		pass # Use default blank scores
@@ -69,18 +85,30 @@ func _ready() -> void:
 ## Take the values saved in the ConfigFile and load them into
 ## the scores array.
 func load_scores() -> void:
+	_total_saved = 0
+
 	for i in range(_MAX_SAVES):
-		scores[i] = _scores_config.get_value("Scores", str(i), Score.new(true))
+		# Get serialized saved data
+		var data: Dictionary
+		data = _scores_config.get_value("Scores", str(i), {"score":"null"})
+
+		scores[i] = Score.new()
+		if data["score"] != "null":
+			scores[i]._deserialize(data) # Build new object
+			if not scores[i].score_is_blank():
+				_total_saved += 1
 
 
 ## Save local top scores into the ConfigFile object and save to default location.
 func save_scores() -> void:
-	# set values
 	for i in range(_MAX_SAVES):
-		_scores_config.set_value("Scores", str(i), scores[i])
-	# save config to file system
+		# Save object as serialized data
+		var data: Dictionary
+		data = scores[i]._serialize()
+		_scores_config.set_value("Scores", str(i), data)
+
+	# Save config to file system
 	var err = _scores_config.save(_file_path)
-	
 	if err != OK:
 		print("Error in saving config")
 
@@ -98,16 +126,22 @@ func no_saved_scores() -> bool:
 ## Attempts to save a new score by comparing it to the current top 5 scores
 ##
 ## new_score - The new score to be compared
-func save_new_score(new_score: Score) -> void:
-	var score_saved := false
+## returns the index where the score was saved or -1 if it was not a top 5 score
+func save_new_score(new_score: Score) -> int:
+	var score_saved := -1
 	for i in range(_MAX_SAVES):
 		if scores[i].score_is_blank() or _compare_score(new_score, scores[i]):
-			scores[i] = new_score
-			score_saved = true
+			if _total_saved != _MAX_SAVES:
+				scores.insert(i, new_score)
+			else:
+				scores[i] = new_score
+			score_saved = i
+			_total_saved += 1
+			# Quickly save scores to file if the new_score is a top 5
+			save_scores()
 			break
-	# Quickly save scores to file if the new_score is a top 5
-	if score_saved:
-		save_scores()
+	return score_saved
+	
 
 
 ## Sorts the saved scores in the following order: by score, by playtime
@@ -160,9 +194,9 @@ func _compare_date(score1: Score, score2: Score) -> bool:
 func _date_to_int(date: String) -> int:
 	var parts = date.split(",")
 	
-	var year = parts[1].substr(parts[1].length() - 4)
+	var year = int(parts[1].substr(parts[1].length() - 4))
 	var month = _MONTHS.find_key(parts[0].substr(0, 3))
-	var day = parts[0].substr(4)
+	var day = int(parts[0].substr(4))
 	
-	var formatted = "%s%02d%s" % [year, month, day]
+	var formatted = "%04d%02d%02d" % [year, month, day]
 	return int(formatted)
