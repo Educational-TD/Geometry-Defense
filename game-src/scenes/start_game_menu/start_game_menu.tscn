@@ -30,10 +30,7 @@ theme_override_constants/separation = 15
 
 [node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1819848640]
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 42
+theme_override_font_sizes/font_size = 16
 text = "Select Difficulty"
 horizontal_alignment = 1
 
@@ -41,24 +38,21 @@ horizontal_alignment = 1
 layout_mode = 2
 focus_neighbor_top = NodePath("../Back")
 focus_neighbor_bottom = NodePath("../Grade7")
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 16
 text = "	Grade 6"
 
 [node name="Grade7" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1175358738]
 layout_mode = 2
 focus_neighbor_top = NodePath("../Grade6")
 focus_neighbor_bottom = NodePath("../Grade8")
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 16
 text = "	Grade 7"
 
 [node name="Grade8" type="Button" parent="CenterContainer/VBoxContainer" unique_id=365863052]
 layout_mode = 2
 focus_neighbor_top = NodePath("../Grade7")
 focus_neighbor_bottom = NodePath("../Back")
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 16
 text = "Grade 8"
 
 [node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer" unique_id=1193674602]
@@ -69,8 +63,7 @@ layout_mode = 2
 layout_mode = 2
 focus_neighbor_top = NodePath("../Grade8")
 focus_neighbor_bottom = NodePath("../Grade6")
-theme_override_constants/outline_size = 2
-theme_override_font_sizes/font_size = 25
+theme_override_font_sizes/font_size = 16
 text = "Back"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Grade6" to="." method="_on_grade_6_pressed"]
