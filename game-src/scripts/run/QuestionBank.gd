@@ -1,46 +1,47 @@
-class_name QuestionBank
-extends RefCounted
+extends Node
 ## Randomized numeric math questions for Grades 6-8.
 ## Each result includes grade, topic, question, answer and solution.
+
+class Question:
+	var prompt: String
+	var answer: String
+	var explanation: String
+	func _init(prompt: String, answer: String, explanation: String) -> void:
+		self.prompt = prompt
+		self.answer = answer
+		self.explanation = explanation
 
 const TEMPLATES_PER_GRADE: int = 12
 
 ## Pass grade 6, 7 or 8. Omit template_index for random selection.
 ## Explicit indices 0-11 are useful for testing every topic.
-static func generate_question(grade: int, template_index: int = -1) -> Dictionary:
-	if grade < 6 or grade > 8 or template_index < -1 or template_index >= TEMPLATES_PER_GRADE:
+func generate_question(difficulty: Settings.Difficulty, index: int = -1) -> Question:
+	if index < -1 or index >= TEMPLATES_PER_GRADE:
 		push_error("Invalid question grade or template index")
-		return {}
-	var index: int = template_index
+		index = 1
 	if index == -1:
 		index = randi_range(0, TEMPLATES_PER_GRADE - 1)
-	match grade:
-		6:
+	
+	match difficulty:
+		Settings.Difficulty.GRADE_6:
 			return _grade_6(index)
-		7:
+		Settings.Difficulty.GRADE_7:
 			return _grade_7(index)
-		8:
+		_:
 			return _grade_8(index)
-	return {}
 
 ## Accept numeric input only, including negative numbers and decimals.
-static func is_correct(response: String, question: Dictionary) -> bool:
+func is_correct_answer(response: String, question: Question) -> bool:
 	var cleaned: String = response.strip_edges().replace("−", "-")
-	if not cleaned.is_valid_float() or not question.has("answer"):
+	if not cleaned.is_valid_float():
 		return false
 	var value: float = cleaned.to_float()
-	return is_finite(value) and absf(value - float(question["answer"])) <= 0.000000001
+	return is_finite(value) and absf(value - float(question.answer)) <= 0.000001
 
-static func _make(grade: int, topic: String, prompt: String, answer: float, explanation: String) -> Dictionary:
-	return {
-		"grade": grade,
-		"topic": topic,
-		"question": prompt,
-		"answer": answer,
-		"solution": "%s = %s" % [explanation, str(answer)]
-	}
+func _make(grade: int, topic: String, prompt: String, answer: float, explanation: String) -> Question:
+	return Question.new(prompt, str(answer), explanation)
 
-static func _scores(low: int, high: int) -> Array[int]:
+func _scores(low: int, high: int) -> Array[int]:
 	var scores: Array[int] = []
 	for i in range(5):
 		scores.append(randi_range(low, high))
@@ -52,7 +53,7 @@ static func _score_text(scores: Array[int]) -> String:
 		parts.append(str(score))
 	return ", ".join(parts)
 
-static func _grade_6(index: int) -> Dictionary:
+func _grade_6(index: int) -> Question:
 	match index:
 		0: # Unit rate
 			var rate: int = randi_range(8, 30)
@@ -105,15 +106,14 @@ static func _grade_6(index: int) -> Dictionary:
 			var base: int = 2 * randi_range(1, 8)
 			var height: int = randi_range(2, 10)
 			return _make(6, "Triangle Area", "A triangle has a base of %d cm and a perpendicular height of %d cm. What is its area in square centimeters?" % [base, height], base * height / 2.0, "%d × %d ÷ 2" % [base, height])
-		11: # Decimal division
+		_: # Decimal division
 			var divisor_tenths: int = randi_range(2, 5)
 			var answer: int = randi_range(2, 9)
 			var divisor: float = divisor_tenths / 10.0
 			var dividend: float = divisor_tenths * answer / 10.0
 			return _make(6, "Decimal Division", "What is %.1f divided by %.1f?" % [dividend, divisor], answer, "%.1f ÷ %.1f" % [dividend, divisor])
-	return {}
 
-static func _grade_7(index: int) -> Dictionary:
+func _grade_7(index: int) -> Question:
 	match index:
 		0: # Temperature change
 			var temperature: int = randi_range(-20, 5)
@@ -168,14 +168,13 @@ static func _grade_7(index: int) -> Dictionary:
 			var b: int = randi_range(1, 5)
 			var c: int = a * x - b
 			return _make(7, "Two-Step Equation", "What value of x makes %dx − %d = %d true?" % [a, b, c], x, "(%d + %d) ÷ %d" % [c, b, a])
-		11: # Maximum within a budget
+		_: # Maximum within a budget
 			var total: int = randi_range(25, 50)
 			var spent: int = randi_range(5, 15)
 			var price: int = randi_range(3, 8)
 			return _make(7, "Maximum Within a Budget", "You have %d coins. After spending %d coins, how many whole packs costing %d coins each can you still buy at most?" % [total, spent, price], floorf(float(total - spent) / price), "Round down ((%d − %d) ÷ %d)" % [total, spent, price])
-	return {}
 
-static func _grade_8(index: int) -> Dictionary:
+func _grade_8(index: int) -> Question:
 	match index:
 		0: # Scientific notation
 			var mantissa: float = randi_range(12, 99) / 10.0
@@ -239,10 +238,9 @@ static func _grade_8(index: int) -> Dictionary:
 			if randi_range(0, 1) == 0:
 				y = -y
 			return _make(8, "Half-Turn About the Origin", "Rotate (%d, %d) by 180° about the origin. What is the new x-coordinate?" % [x, y], -x, "−(%d)" % x)
-		11: # Similar triangles
+		_: # Similar triangles
 			var base: int = randi_range(2, 8)
 			var height: int = randi_range(2, 8)
 			var multiplier: int = randi_range(2, 4)
 			var new_base: int = base * multiplier
 			return _make(8, "Similar Triangles", "A triangle has base %d cm and height %d cm. A similar triangle has corresponding base %d cm. What is its corresponding height in cm?" % [base, height, new_base], height * multiplier, "%d × %d ÷ %d" % [height, new_base, base])
-	return {}
