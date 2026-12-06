@@ -1,7 +1,8 @@
 extends Control
 
+## Sets the initial keyboard focus when the menu opens.
 func _ready() -> void:
-	pass
+	$CenterContainer/VBoxContainer/Grade6.grab_focus()
 
 func _start_game(difficulty: Settings.Difficulty) -> void:
 	Settings.difficulty = difficulty
