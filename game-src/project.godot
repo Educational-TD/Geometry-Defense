@@ -28,6 +28,10 @@ QuestionBank="*uid://bbbit8sevcuqp"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
 [input]
 
 escape={

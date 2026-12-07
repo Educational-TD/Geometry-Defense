@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://cv2t3dr3tgajo"]
+
+[ext_resource type="Script" uid="uid://dcuty8exbmjh3" path="res://scripts/credits_screen/return_title_screen_esc_key.gd" id="1_o77a0"]
+[ext_resource type="Script" uid="uid://cgqsipiintsy1" path="res://scripts/credits_screen/return_title_screen_btn.gd" id="2_520cl"]
+[ext_resource type="PackedScene" uid="uid://bruffyg5kxj2a" path="res://scenes/credits_background/credits_backround.tscn" id="2_vwmq1"]
+
+[node name="CreditsScene" type="Control" unique_id=397347171]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o77a0")
+
+[node name="CreditsBackround" parent="." unique_id=288054549 instance=ExtResource("2_vwmq1")]
+modulate = Color(0.5137255, 0.5137255, 0.5137255, 1)
+layout_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=79237877]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 90.0
+offset_right = 641.0
+offset_bottom = 136.0
+size_flags_horizontal = 4
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 33
+text = "credits"
+uppercase = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1123700986]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 245
+theme_override_constants/margin_top = 90
+theme_override_constants/margin_right = 180
+theme_override_constants/margin_bottom = 90
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=18168437]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 12
+
+[node name="developers_vbox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=800579644]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="dev_title" type="Label" parent="MarginContainer/HBoxContainer/developers_vbox" unique_id=1306704103]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Developers"
+horizontal_alignment = 1
+uppercase = true
+max_lines_visible = 1
+
+[node name="dev_1" type="Label" parent="MarginContainer/HBoxContainer/developers_vbox" unique_id=883510666]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Aurora Theriault"
+
+[node name="dev_2" type="Label" parent="MarginContainer/HBoxContainer/developers_vbox" unique_id=1123078399]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Leo Dang"
+
+[node name="dev_3" type="Label" parent="MarginContainer/HBoxContainer/developers_vbox" unique_id=534083429]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Marcus Hernandez"
+
+[node name="dev_4" type="Label" parent="MarginContainer/HBoxContainer/developers_vbox" unique_id=145117315]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 1
+text = "Quinlin Taylor"
+
+[node name="references_vbox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=729103218]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="ref_title" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=1456919089]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Materials & assets"
+horizontal_alignment = 1
+uppercase = true
+max_lines_visible = 1
+
+[node name="ref_1" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=749320952]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Github Pages Website Hosting"
+
+[node name="ref_2" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=1231509312]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Godot Engine"
+
+[node name="ref_7" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=2086983337]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Godot Unit Test"
+
+[node name="ref_3" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=914857641]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Tikz-UML LaTex Library"
+
+[node name="ref_4" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=1521431005]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Kenney's Pirate Pack (CC0)"
+
+[node name="ref_6" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=229626340]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Kenney's UI Pack - Adventure (CC0)"
+
+[node name="ref_5" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=1045268637]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Font Awesome Icons (CC BY 4.0)"
+
+[node name="acknowledgments_vbox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1493387490]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="ack_title" type="Label" parent="MarginContainer/HBoxContainer/acknowledgments_vbox" unique_id=575455726]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Acknowledgements"
+horizontal_alignment = 1
+uppercase = true
+max_lines_visible = 1
+
+[node name="ack_1" type="Label" parent="MarginContainer/HBoxContainer/acknowledgments_vbox" unique_id=94841040]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Dr. James Daly"
+
+[node name="return_title_screen_btn" type="Button" parent="." unique_id=1696672480]
+layout_mode = 0
+offset_left = 527.0
+offset_top = 527.0
+offset_right = 625.0
+offset_bottom = 558.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Title Screen"
+script = ExtResource("2_520cl")
+
+[connection signal="pressed" from="return_title_screen_btn" to="return_title_screen_btn" method="_on_pressed"]
