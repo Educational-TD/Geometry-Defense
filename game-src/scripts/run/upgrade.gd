@@ -25,6 +25,6 @@ func _on_pressed(upgrade_stat: int) -> void:
 				TowerAttributes.DAMAGE:
 					selected_tower.damage += 1
 				TowerAttributes.FIRE_RATE:
-					selected_tower.fire_rate -= 0.01
+					selected_tower.fire_rate *= 0.95
 				TowerAttributes.RANGE:
 					selected_tower.range += 20
