@@ -52,7 +52,6 @@ script = ExtResource("3_78fx3")
 timer = NodePath("ProjectileTimer")
 
 [node name="ProjectileTimer" type="Timer" parent="ExtraInfo/AttackCooldown" unique_id=749932714]
-autostart = true
 
 [node name="AttackDamage" type="Label" parent="ExtraInfo" unique_id=1141525740]
 layout_mode = 1
