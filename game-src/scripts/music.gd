@@ -8,4 +8,3 @@ func _ready() -> void:
 	player.bus = &"Music" # Optional: route to your Music bus
 	player.process_mode = Node.PROCESS_MODE_ALWAYS # Optional: keep playing when paused
 	add_child(player)
-	player.play()
