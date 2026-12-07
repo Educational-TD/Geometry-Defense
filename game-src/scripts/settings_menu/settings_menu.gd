@@ -60,7 +60,7 @@ func spawn_confirmation(changes: PackedStringArray) -> void:
 	)
 	
 	confirmation_popup.visible = true # show confirmation_popup
-	var save: Label = confirmation_popup.find_child("Save")
+	var save: Button = confirmation_popup.find_child("Save")
 	save.call_deferred("grab_focus")
 
 

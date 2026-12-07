@@ -133,7 +133,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_1uthj")
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1393326363]
 layout_mode = 2
 
-[node name="Back" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=71888445]
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=965942599]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
@@ -141,19 +141,15 @@ focus_neighbor_left = NodePath("../Reset")
 focus_neighbor_right = NodePath("../Reset")
 focus_next = NodePath("../Reset")
 focus_previous = NodePath("../Reset")
-focus_mode = 2
-mouse_filter = 0
 text = "Back"
 
-[node name="Reset" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=456004354]
+[node name="Reset" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=2011111456]
 layout_mode = 2
 size_flags_horizontal = 10
 focus_neighbor_left = NodePath("../Back")
 focus_neighbor_right = NodePath("../Back")
 focus_next = NodePath("../Back")
 focus_previous = NodePath("../Back")
-focus_mode = 2
-mouse_filter = 0
 text = "Reset"
 
 [connection signal="gui_input" from="MarginContainer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_gui_input"]
