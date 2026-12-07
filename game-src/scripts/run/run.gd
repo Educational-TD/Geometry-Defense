@@ -135,7 +135,7 @@ func _on_spawn_timer_timeout() -> void:
 	var speed_multiplier: float = 1.0 + \
 		(current_wave - 1) * SPEED_INCREASE
 
-	enemy.set("velocity", float(enemy.get("velocity")) * speed_multiplier)
+	enemy.velocity *= speed_multiplier
 
 	enemies_spawned += 1
 
