@@ -23,9 +23,12 @@ func _on_tower_fire(tower: Control) -> void:
 	
 	var delta = closest_enemy.position - tower.position # TODO: Make towers lead their shots
 	var proj = projectile.instantiate()
+	proj.damage = tower.damage
 	proj.position = tower.position
 	proj.velocity = PROJECTILE_SPEED * delta.normalized()
-	add_child(proj) # TODO: Delete projectiles when they get too far away
+	add_child(proj)
 	
+	tower.attack_timer.start()
+	tower.can_attack = false
 	tower.get_node("TowerGraphics").rotation = atan2(delta.y, delta.x)
 	successful_fire.emit(tower)

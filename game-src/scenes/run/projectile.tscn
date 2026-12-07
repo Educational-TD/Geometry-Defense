@@ -3,7 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://b07vt30sri703" path="res://sprites/bullet.svg" id="1_espw4"]
 [ext_resource type="Script" uid="uid://ca7t2f1wpssqh" path="res://scripts/run/map/projectile.gd" id="2_4lwi6"]
 
-[node name="Projectile" type="Sprite2D" unique_id=244375234]
+[sub_resource type="CircleShape2D" id="CircleShape2D_i0uuj"]
+
+[node name="Area2D" type="Area2D" unique_id=1527532284]
+script = ExtResource("2_4lwi6")
+
+[node name="Projectile" type="Sprite2D" parent="." unique_id=244375234]
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("1_espw4")
-script = ExtResource("2_4lwi6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=905276889]
+shape = SubResource("CircleShape2D_i0uuj")
