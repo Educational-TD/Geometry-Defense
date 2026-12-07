@@ -7,8 +7,8 @@ enum RunState {
 	GAME_OVER
 }
 
-const MAX_HEALTH: int = 100
-const ESCAPE_DAMAGE: int = 5
+const MAX_HEALTH: int = 20
+const ESCAPE_DAMAGE: int = 1
 const BASE_ENEMIES: int = 5
 const ENEMIES_PER_LEVEL: int = 1
 const SPEED_INCREASE: float = 0.05
@@ -166,10 +166,10 @@ func _on_enemy_removed(enemy: PathFollow2D) -> void:
 		return
 
 	if enemy.progress_ratio >= 1.0:
-		player_health = maxi(0, player_health - ESCAPE_DAMAGE)
+		player_health -= ESCAPE_DAMAGE
 		life_bar.value = player_health
 
-		if player_health == 0:
+		if player_health <= 0:
 			_game_over()
 
 ## Ends the run when player health reaches zero.
