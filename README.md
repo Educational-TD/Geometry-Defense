@@ -1,10 +1,10 @@
 # Geometry Defense
 
 Geometry Defense is a tower defense game about defending against various shapes.
-Towers are upgraded by answering a math problem.
+Towers are upgraded by answering math problems.
 The purpose is to help middle-schoolers learn the foundational math that they will use in their day-to-day life.
 
-This project was made for the COMP4110 course at University of Massachusetts Lowell.
+This project was made for the COMP 4110 course at University of Massachusetts Lowell.
 
 ## Playing the Game
 
@@ -22,7 +22,7 @@ or on [itch.io](https://qnobletaylor.itch.io/geometry-defense)
     cd ./SWE
     ```
 
-3) Import the project from the cloned `game-src` into Godot.
+3) Import the project from the cloned `game-src/project.godot` into Godot.
 
 4) The game should now be ready to be modified, tested, or
 [exported](https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html).
