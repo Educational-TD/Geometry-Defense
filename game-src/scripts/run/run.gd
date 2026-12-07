@@ -92,12 +92,12 @@ func _set_advance_available(available: bool) -> void:
 		advance_tween.tween_property(
 			advance_button,
 			"offset_transform_position",
-			Vector2(5, 0), 0.6
+			Vector2(3, 0), 0.6
 		)
 		advance_tween.tween_property(
 			advance_button,
 			"offset_transform_position",
-			Vector2(-5, 0), 0.6
+			Vector2(-3, 0), 0.6
 		)
 	else:
 		advance_button.modulate.a = 0.35
