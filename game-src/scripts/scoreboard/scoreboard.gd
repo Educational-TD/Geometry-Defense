@@ -22,6 +22,7 @@ func display_scores() -> void:
 		var score: SavedScores.Score = SavedScores.scores[i]
 		# Skip if score is blank
 		if score.score_is_blank():
+			card.visible = false
 			continue
 
 		card.fill_card(i+1,score)
@@ -36,3 +37,15 @@ func _on_back_gui_input(event: InputEvent) -> void:
 		and event.is_pressed()
 	):
 		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+
+
+## Handler for the reset button, clears all saved scores
+func _on_reset_gui_input(event: InputEvent) -> void:
+	if (
+		Input.is_action_just_pressed("ui_accept")
+		or event is InputEventMouseButton
+		and event.button_index == MOUSE_BUTTON_LEFT
+		and event.is_pressed()
+	):
+		SavedScores.clear_scores()
+		display_scores()

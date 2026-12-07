@@ -113,6 +113,13 @@ func save_scores() -> void:
 		print("Error in saving config")
 
 
+## Resets the saved scores
+func clear_scores() -> void:
+	_scores_config.clear()
+	_scores_config.save(SavedScores._file_path)
+	load_scores()
+
+
 ## Checks if no scores have been saved yet
 ##
 ## returns true if no score have yet been saved.
