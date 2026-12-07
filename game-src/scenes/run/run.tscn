@@ -362,7 +362,7 @@ show_percentage = false
 [node name="AdvanceButton" type="TextureButton" parent="Right/RightInfo" unique_id=1310940181]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-offset_transform_scale = Vector2(0.15, 0.15)
+offset_transform_enabled = true
 texture_normal = ExtResource("6_g42ja")
 texture_hover = ExtResource("7_cnkn7")
 texture_focused = ExtResource("7_cnkn7")
