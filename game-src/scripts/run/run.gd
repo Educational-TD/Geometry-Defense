@@ -1,4 +1,5 @@
 extends Control
+signal enemy_spawn_requested(initial_sides: int)
 ## Manages the state and progression of a game run.
 
 enum RunState {
@@ -46,13 +47,6 @@ func _ready() -> void:
 	wave_label.text = str(current_wave)
 	time_label.text = "00:00:00"
 
-	advance_button.pressed.connect(_start_defense)
-
-	var original_spawn = Callable(enemy_path, "spawn_enemy")
-	if spawn_timer.timeout.is_connected(original_spawn):
-		spawn_timer.timeout.disconnect(original_spawn)
-
-	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
 	_set_advance_available(true)
 
 ## Updates the run timer and checks for wave completion.
@@ -130,7 +124,7 @@ func _on_spawn_timer_timeout() -> void:
 
 	var previous_count: int = enemy_path.get_child_count()
 	var initial_sides: int = 3 + floori((current_wave - 1) / 2.0)
-	enemy_path.call("spawn_enemy", initial_sides)
+	enemy_spawn_requested.emit(initial_sides)
 
 	if enemy_path.get_child_count() <= previous_count:
 		return

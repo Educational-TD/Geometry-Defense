@@ -1167,7 +1167,6 @@ offset_right = 99936.0
 offset_bottom = 100704.0
 color = Color(0.24705882, 0.21960784, 0.18431373, 1)
 
-[connection signal="timeout" from="EnemySpawnTimer" to="Path" method="spawn_enemy"]
 [connection signal="fire" from="Towers/Tower" to="Projectiles" method="_on_tower_fire"]
 [connection signal="select" from="Towers/Tower" to="." method="_on_tower_select"]
 [connection signal="fire" from="Towers/Tower2" to="Projectiles" method="_on_tower_fire"]

@@ -602,15 +602,20 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_8upip")
 text = "Main Menu"
 script = ExtResource("9_y3spc")
 
+[connection signal="enemy_spawn_requested" from="." to="Map/Path" method="spawn_enemy"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/SelectedShipDisplay/SelectedShip" method="_on_selected_tower_update"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades" method="_on_map_selected_tower_update"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/DamageUpgrade/InputDetector" method="_on_map_selected_tower_update"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/FireRateUpgrade/InputDetector" method="_on_map_selected_tower_update"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/RangeUpgrade/InputDetector" method="_on_map_selected_tower_update"]
+[connection signal="timeout" from="Map/EnemySpawnTimer" to="." method="_on_spawn_timer_timeout"]
 [connection signal="pressed" from="Bottom/Upgrades/DamageUpgrade/InputDetector" to="Bottom/Upgrades/DamageUpgrade/InputDetector" method="_on_pressed" binds= [0]]
 [connection signal="pressed" from="Bottom/Upgrades/FireRateUpgrade/InputDetector" to="Bottom/Upgrades/FireRateUpgrade/InputDetector" method="_on_pressed" binds= [1]]
 [connection signal="pressed" from="Bottom/Upgrades/RangeUpgrade/InputDetector" to="Bottom/Upgrades/RangeUpgrade/InputDetector" method="_on_pressed" binds= [2]]
+[connection signal="pressed" from="Right/RightInfo/AdvanceButton" to="." method="_start_defense"]
 [connection signal="pressed" from="PauseButton" to="PauseMenu" method="_on_pause"]
 [connection signal="pressed" from="PauseMenu/Buttons/Resume" to="PauseMenu" method="_on_unpause"]
 [connection signal="text_submitted" from="QuestionMenu/QuestionData/AnswerSpace/Answer" to="QuestionMenu" method="_on_answer_submitted"]
 [connection signal="pressed" from="QuestionMenu/QuestionData/AnswerSpace/Submit" to="QuestionMenu" method="_on_answer_submitted"]
+
+[editable path="Map"]
