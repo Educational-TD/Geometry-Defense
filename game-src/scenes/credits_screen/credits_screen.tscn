@@ -153,6 +153,13 @@ size_flags_vertical = 6
 mouse_filter = 0
 text = "Font Awesome Icons (CC BY 4.0)"
 
+[node name="ref_8" type="Label" parent="MarginContainer/HBoxContainer/references_vbox" unique_id=727949707]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+mouse_filter = 0
+text = "Mythica - congusbongus (CC0)"
+
 [node name="acknowledgments_vbox" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=1493387490]
 layout_mode = 2
 size_flags_horizontal = 8
