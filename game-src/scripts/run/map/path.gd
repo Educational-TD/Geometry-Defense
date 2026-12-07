@@ -14,4 +14,3 @@ func spawn_enemy(initial_sides: int = 3) -> void:
 	var new_enemy: PathFollow2D = enemy.instantiate()
 	new_enemy.sides = initial_sides
 	add_child(new_enemy)
-	

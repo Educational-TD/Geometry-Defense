@@ -224,7 +224,7 @@ func _get_current_date() -> String:
 		int(date["day"]),
 		int(date["year"])
 	]
-	
+
 ## Saves the completed run to the scoreboard.
 func _save_run() -> void:
 	var duration: String = _format_duration()
