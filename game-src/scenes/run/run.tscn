@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://orlf5bl1q27r" path="res://sprites/hexagon.svg" id="4_7yo0l"]
 [ext_resource type="Script" uid="uid://c7mssm71670lr" path="res://scripts/run/selected_tower_ui.gd" id="4_fo0ly"]
 [ext_resource type="Script" uid="uid://yy5h8gbe76mr" path="res://scripts/run/upgrade.gd" id="5_fo0ly"]
+[ext_resource type="Script" uid="uid://c0ey3pkgwr7ee" path="res://scripts/run/upgrade_selector.gd" id="5_l6p45"]
 [ext_resource type="Texture2D" uid="uid://b1nbkntkcw8yy" path="res://sprites/forward.svg" id="6_g42ja"]
 [ext_resource type="Texture2D" uid="uid://br4oadyjre8sa" path="res://sprites/pause.svg" id="6_x53nd"]
 [ext_resource type="Texture2D" uid="uid://gf53movjw701" path="res://sprites/forward-focus.svg" id="7_cnkn7"]
@@ -83,6 +84,7 @@ offset_transform_scale = Vector2(0.9, 0.9)
 script = ExtResource("4_fo0ly")
 
 [node name="Upgrades" type="HBoxContainer" parent="Bottom" unique_id=188660329]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -91,6 +93,7 @@ offset_left = 200.0
 offset_right = -250.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("5_l6p45")
 
 [node name="DamageUpgrade" type="Control" parent="Bottom/Upgrades" unique_id=350579065]
 layout_mode = 2
@@ -510,6 +513,7 @@ one_shot = true
 autostart = true
 
 [connection signal="selected_tower_update" from="Map" to="Bottom/SelectedShipDisplay/SelectedShip" method="_on_selected_tower_update"]
+[connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades" method="_on_map_selected_tower_update"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/DamageUpgrade/InputDetector" method="_on_map_selected_tower_update"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/FireRateUpgrade/InputDetector" method="_on_map_selected_tower_update"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/RangeUpgrade/InputDetector" method="_on_map_selected_tower_update"]
