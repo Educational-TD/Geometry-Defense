@@ -68,13 +68,19 @@ func _process(delta: float) -> void:
 			if enemy_path.get_child_count() == 0:
 				_finish_wave()
 
-## Displays elapsed time in MM:SS format.
-func _update_timer() -> void:
+## Returns elapsed run time in HH:MM:SS format.
+func _format_duration() -> String:
 	var total_seconds: int = int(elapsed_time)
-	var minutes: int = floori(total_seconds / 60.0)
-	var seconds: int = total_seconds % 60
+	var time: Dictionary = Time.get_time_dict_from_unix_time(total_seconds)
+	var hours: int = floori(total_seconds / 3600.0)
 
-	time_label.text = "[color=black][font_size=20]%02d:%02d[/font_size][/color]" % [minutes, seconds]  
+	return "%02d:%02d:%02d" % [
+		hours, time["minute"], time["second"]
+	]
+
+## Displays elapsed run time.
+func _update_timer() -> void:
+	time_label.text = "[color=black][font_size=14]%s[/font_size][/color]" % _format_duration()
 
 ## Updates the availability and animation of the Advance button.
 func _set_advance_available(available: bool) -> void:
@@ -189,14 +195,7 @@ func _game_over() -> void:
 
 ## Displays the final run results and disables gameplay input.
 func _show_game_over() -> void:
-	var total_seconds: int = int(elapsed_time)
-	var hours: int = floori(total_seconds / 3600.0)
-	var minutes: int = floori(total_seconds / 60.0) % 60
-	var seconds: int = total_seconds % 60
-
-	var duration: String = "%02d:%02d:%02d" % [
-		hours, minutes, seconds
-	]
+	var duration: String = _format_duration()
 
 	var final_score: int = current_wave * SCORE_PER_WAVE
 	var results: VBoxContainer = $GameOverMenu/PanelContainer/VBoxContainer
@@ -231,14 +230,7 @@ func _get_current_date() -> String:
 	
 ## Saves the completed run to the scoreboard.
 func _save_run() -> void:
-	var total_seconds: int = int(elapsed_time)
-	var hours: int = floori(total_seconds / 3600.0)
-	var minutes: int = floori(total_seconds / 60.0) % 60
-	var seconds: int = total_seconds % 60
-
-	var duration: String = "%02d:%02d:%02d" % [
-		hours, minutes, seconds
-	]
+	var duration: String = _format_duration()
 	var final_score: int = current_wave * SCORE_PER_WAVE
 
 	var new_score: SavedScores.Score = SavedScores.Score.new(
