@@ -157,7 +157,39 @@ func _game_over() -> void:
 	run_completion_date = _get_current_date()
 	_save_run()
 
-	print("Game Over! Wave reached: ", current_wave)
+	_show_game_over.call_deferred()
+
+## Displays the final run results and disables gameplay input.
+func _show_game_over() -> void:
+	var total_seconds: int = int(elapsed_time)
+	var hours: int = floori(total_seconds / 3600.0)
+	var minutes: int = floori(total_seconds / 60.0) % 60
+	var seconds: int = total_seconds % 60
+
+	var duration: String = "%02d:%02d:%02d" % [
+		hours, minutes, seconds
+	]
+
+	var final_score: int = current_wave * SCORE_PER_WAVE
+	var results: VBoxContainer = $GameOverMenu/PanelContainer/VBoxContainer
+
+	results.get_node("WaveReached").text = "Wave Reached: %d" % current_wave
+	results.get_node("FinalScore").text = "Final Score: %d" % final_score
+	results.get_node("Playtime").text = "Playtime: %s" % duration
+
+	$QuestionMenu.hide()
+	$QuestionMenu.process_mode = Node.PROCESS_MODE_DISABLED
+	$Bottom.process_mode = Node.PROCESS_MODE_DISABLED
+
+	$PauseMenu.hide()
+	$PauseMenu.process_mode = Node.PROCESS_MODE_DISABLED
+	$PauseButton.disabled = true
+
+	$MenuDarken.show()
+	$GameOverMenu.show()
+
+	get_tree().paused = true
+	results.get_node("ExitRun").grab_focus()
 
 ## Returns the local date in scoreboard format.
 func _get_current_date() -> String:
