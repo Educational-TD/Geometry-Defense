@@ -25,7 +25,7 @@ func get_regular_polygon(sides: int) -> PackedVector2Array:
 
 func _draw_enemy() -> void:
 	_points = get_regular_polygon(sides)
-	collision_detection.polygon = _points
+	collision_detection.set_deferred("polygon", _points)
 	queue_redraw()
 
 
