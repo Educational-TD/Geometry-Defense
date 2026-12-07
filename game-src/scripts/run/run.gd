@@ -95,7 +95,8 @@ func _on_spawn_timer_timeout() -> void:
 		return
 
 	var previous_count: int = enemy_path.get_child_count()
-	enemy_path.call("spawn_enemy")
+	var initial_sides: int = 3 + floori((current_wave - 1) / 2.0)
+	enemy_path.call("spawn_enemy", initial_sides)
 
 	if enemy_path.get_child_count() <= previous_count:
 		return
