@@ -1047,9 +1047,23 @@ sources/0 = SubResource("TileSetAtlasSource_0cso3")
 
 [sub_resource type="Curve2D" id="Curve2D_hrmi8"]
 _data = {
-"points": PackedVector2Array(0, 0, 20, 10, 200, 800, -61.42951, 69.79198, 61.42951, -69.79198, 300, 600, -113.35932, -17.866194, 113.35932, 17.866194, 619, 476, -117.21609, -27.555698, 117.21609, 27.555698, 863, 564, -47.36037, 77.995804, 47.36037, -77.995804, 1200, 520)
+"points": PackedVector2Array(-16.273163, 21.593199, 16.273163, -21.593199, 178, 752, -61.42951, 69.79198, 61.42951, -69.79198, 300, 600, -113.35932, -17.866194, 113.35932, 17.866194, 619, 476, -117.21609, -27.555698, 117.21609, 27.555698, 863, 564, -47.36037, 77.995804, 0, 0, 1245, 487)
 }
 point_count = 5
+
+[sub_resource type="Gradient" id="Gradient_26gay"]
+colors = PackedColorArray(0, 0, 0, 0, 0.24705882, 0.21960784, 0.18431373, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rfrv7"]
+gradient = SubResource("Gradient_26gay")
+fill_from = Vector2(0.5, 0)
+fill_to = Vector2(0.5, 1)
+
+[sub_resource type="Gradient" id="Gradient_ns2jj"]
+colors = PackedColorArray(0, 0, 0, 0, 0.24705882, 0.21960784, 0.18431373, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_x7644"]
+gradient = SubResource("Gradient_ns2jj")
 
 [node name="Map" type="Node2D" unique_id=815279230]
 script = ExtResource("1_26gay")
@@ -1114,6 +1128,44 @@ offset_bottom = 76.0
 [node name="Projectiles" type="Node2D" parent="." unique_id=1931693139 node_paths=PackedStringArray("Enemies")]
 script = ExtResource("6_26gay")
 Enemies = NodePath("../Path")
+
+[node name="BorderGradients" type="Control" parent="." unique_id=1444670589]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Bottom" type="TextureRect" parent="BorderGradients" unique_id=873167819]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 640.0
+offset_right = 100000.0
+offset_bottom = 704.0
+texture = SubResource("GradientTexture2D_rfrv7")
+
+[node name="Right" type="TextureRect" parent="BorderGradients" unique_id=906223242]
+layout_mode = 0
+offset_left = 1154.0
+offset_top = -64.0
+offset_right = 1218.0
+offset_bottom = 100000.0
+texture = SubResource("GradientTexture2D_x7644")
+
+[node name="RectRight" type="ColorRect" parent="BorderGradients" unique_id=418147618]
+layout_mode = 0
+offset_left = 1216.0
+offset_top = -64.0
+offset_right = 101216.0
+offset_bottom = 99936.0
+color = Color(0.24705882, 0.21960784, 0.18431373, 1)
+
+[node name="RectBottom" type="ColorRect" parent="BorderGradients" unique_id=156004156]
+layout_mode = 0
+offset_left = -64.0
+offset_top = 704.0
+offset_right = 99936.0
+offset_bottom = 100704.0
+color = Color(0.24705882, 0.21960784, 0.18431373, 1)
 
 [connection signal="timeout" from="EnemySpawnTimer" to="Path" method="spawn_enemy"]
 [connection signal="fire" from="Towers/Tower" to="Projectiles" method="_on_tower_fire"]
