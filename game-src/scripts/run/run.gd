@@ -43,8 +43,8 @@ func _ready() -> void:
 	spawn_timer.stop()
 	life_bar.max_value = MAX_HEALTH
 	life_bar.value = player_health
-	wave_label.text = "[color=black][font_size=20]%d[/font_size][/color]" % current_wave
-	time_label.text = "[color=black][font_size=20]00:00[/font_size][/color]"
+	wave_label.text = str(current_wave)
+	time_label.text = "00:00:00"
 
 	advance_button.pressed.connect(_start_defense)
 
@@ -80,7 +80,7 @@ func _format_duration() -> String:
 
 ## Displays elapsed run time.
 func _update_timer() -> void:
-	time_label.text = "[color=black][font_size=14]%s[/font_size][/color]" % _format_duration()
+	time_label.text = _format_duration()
 
 ## Updates the availability and animation of the Advance button.
 func _set_advance_available(available: bool) -> void:
@@ -159,7 +159,7 @@ func _finish_wave() -> void:
 	enemies_per_wave = BASE_ENEMIES + \
 		(current_wave - 1) * ENEMIES_PER_LEVEL
 
-	wave_label.text = "[color=black][font_size=20]%d[/font_size][/color]" % current_wave
+	wave_label.text = str(current_wave)
 
 	_set_advance_available(true)
 
