@@ -171,14 +171,16 @@ func _get_current_date() -> String:
 ## Saves the completed run to the scoreboard.
 func _save_run() -> void:
 	var total_seconds: int = int(elapsed_time)
-	var minutes: int = floori(total_seconds / 60.0)
+	var hours: int = floori(total_seconds / 3600.0)
+	var minutes: int = floori(total_seconds / 60.0) % 60
 	var seconds: int = total_seconds % 60
 
-	var duration: String = "%02d:%02d" % [minutes, seconds]
+	var duration: String = "%02d:%02d:%02d" % [
+		hours, minutes, seconds
+	]
 	var final_score: int = current_wave * SCORE_PER_WAVE
 
 	var new_score: SavedScores.Score = SavedScores.Score.new(
-		false,
 		final_score,
 		current_wave,
 		duration,
