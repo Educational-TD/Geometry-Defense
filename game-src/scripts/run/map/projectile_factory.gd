@@ -21,11 +21,12 @@ func _on_tower_fire(tower: Control) -> void:
 	if least_distance > tower.range:
 		return
 	
-	var delta = closest_enemy.position - tower.position # TODO: Make towers lead their shots
+	var delta = (closest_enemy.position - tower.position) # TODO: Make towers lead their shots
 	var proj = projectile.instantiate()
+	proj.target = closest_enemy
+	proj.rotation = delta.angle()
 	proj.damage = tower.damage
 	proj.position = tower.position
-	proj.velocity = PROJECTILE_SPEED * delta.normalized()
 	add_child(proj)
 	
 	tower.attack_timer.start()
