@@ -12,14 +12,18 @@
 [ext_resource type="Script" uid="uid://bmil3jdwhntdw" path="res://scripts/run/pause.gd" id="7_l6p45"]
 [ext_resource type="Texture2D" uid="uid://0012wbvcvqbi" path="res://sprites/pause-focus.svg" id="7_yeia0"]
 [ext_resource type="Script" uid="uid://cujklx1xmitmy" path="res://scripts/run/exit_run.gd" id="9_y3spc"]
-[ext_resource type="Script" uid="uid://d1bqbllupw2sr" path="res://scripts/run/question.gd" id="10_0pc8y"]
+[ext_resource type="Script" uid="uid://d1bqbllupw2sr" path="res://scripts/run/question_menu.gd" id="10_0pc8y"]
 [ext_resource type="Script" uid="uid://bshqhqub3xhmr" path="res://scripts/run/open_settings.gd" id="12_fo0ly"]
+[ext_resource type="Script" uid="uid://46bei8ojp1bn" path="res://scenes/run/cooldown_indicator.gd" id="15_x53nd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7644"]
 bg_color = Color(0.8995955, 0.45605642, 0.28619048, 0.654902)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfrv7"]
 bg_color = Color(0.80784315, 0.15686275, 0.15686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x53nd"]
+bg_color = Color(0, 0, 0, 0)
 
 [node name="Run" type="Control" unique_id=1798593918]
 layout_mode = 3
@@ -417,7 +421,7 @@ mouse_default_cursor_shape = 2
 text = "Exit Run"
 script = ExtResource("9_y3spc")
 
-[node name="QuestionMenu" type="CenterContainer" parent="." unique_id=1409103099 node_paths=PackedStringArray("MenuDarken", "Answer")]
+[node name="QuestionMenu" type="CenterContainer" parent="." unique_id=1409103099 node_paths=PackedStringArray("MenuDarken", "QuestionText", "Answer", "SubmitButton", "Cooldown")]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -429,7 +433,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("10_0pc8y")
 MenuDarken = NodePath("../MenuDarken")
+QuestionText = NodePath("QuestionData/Question")
 Answer = NodePath("QuestionData/AnswerSpace/Answer")
+SubmitButton = NodePath("QuestionData/AnswerSpace/Submit")
+Cooldown = NodePath("QuestionData/AnswerSpace/Submit/CooldownIndicator/Cooldown")
 
 [node name="Background" type="TextureRect" parent="QuestionMenu" unique_id=1763739594]
 layout_mode = 2
@@ -446,6 +453,9 @@ layout_mode = 2
 [node name="Question" type="RichTextLabel" parent="QuestionMenu/QuestionData" unique_id=1990315442]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[color=black][font_size=\"20\"]This is an example question![/font_size][/color]"
 fit_content = true
@@ -467,6 +477,7 @@ placeholder_text = "Answer..."
 emoji_menu_enabled = false
 
 [node name="Submit" type="Button" parent="QuestionMenu/QuestionData/AnswerSpace" unique_id=890706894]
+custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 focus_neighbor_left = NodePath("../Answer")
 focus_neighbor_top = NodePath("../Answer")
@@ -476,6 +487,26 @@ focus_next = NodePath("../Answer")
 focus_previous = NodePath("../Answer")
 mouse_default_cursor_shape = 2
 text = "Submit"
+
+[node name="CooldownIndicator" type="ProgressBar" parent="QuestionMenu/QuestionData/AnswerSpace/Submit" unique_id=1112066404 node_paths=PackedStringArray("Cooldown")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_x53nd")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+script = ExtResource("15_x53nd")
+Cooldown = NodePath("Cooldown")
+
+[node name="Cooldown" type="Timer" parent="QuestionMenu/QuestionData/AnswerSpace/Submit/CooldownIndicator" unique_id=448090368]
+wait_time = 4.0
+one_shot = true
+autostart = true
 
 [connection signal="selected_tower_update" from="Map" to="Bottom/SelectedShipDisplay/SelectedShip" method="_on_selected_tower_update"]
 [connection signal="pressed" from="PauseButton" to="PauseMenu" method="_on_pause"]
