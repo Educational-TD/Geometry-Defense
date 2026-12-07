@@ -52,7 +52,6 @@ script = ExtResource("3_78fx3")
 timer = NodePath("ProjectileTimer")
 
 [node name="ProjectileTimer" type="Timer" parent="ExtraInfo/AttackCooldown" unique_id=749932714]
-autostart = true
 
 [node name="AttackDamage" type="Label" parent="ExtraInfo" unique_id=1141525740]
 layout_mode = 1
@@ -61,7 +60,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "12"
+text = "1"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="TowerHitbox" to="." method="_on_hitbox_pressed"]

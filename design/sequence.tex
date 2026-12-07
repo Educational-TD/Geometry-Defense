@@ -55,7 +55,7 @@
 %DOCUMENT INFO
 \newcommand{\name}{Aurora Theriault, Quinlin Taylor, Marcus Hernandez}
 \newcommand{\assignment}{Sequence Diagrams}
-\newcommand{\duedate}{November 4, 2026}
+\newcommand{\duedate}{}
 \newcommand{\class}{COMP4110}
 
 \usepackage{xpatch}
@@ -76,22 +76,22 @@
 		\begin{tikzpicture}
 			\begin{umlseqdiag}
 				\umlactor[no ddots]{Player}
-				\umlobject[class=Run, x=6]{currentRun}
-				\umlobject[no ddots, x=8.5]{Settings}
+				\umlobject[class=Run, x=8]{currentRun}
+				\umlobject[no ddots, x=10.5]{Settings}
 				
-				\begin{umlcall}[op=isPaused\textrm{=}true]{Player}{currentRun}
-					\begin{umlcall}[op=Change Volume, dt=6.7]{Player}{Settings}
+				\begin{umlcall}[op=is\_paused\textrm{=}true]{Player}{currentRun}
+					\begin{umlcall}[op=volume\textrm{=}0.33, dt=6.7]{Player}{Settings}
 					\end{umlcall}
 					
 					\begin{umlcall}[op=difficulty\textrm{=}GRADE\_6, dt=4]{Player}{Settings}
 					\end{umlcall}
 					
-					\begin{umlcall}[op=Add `X' keybinding, dt=5, padding=-3]{Player}{Settings}
-						\begin{umlcallself}[op=hasKeybindConflict(`X'), dt=3]{Settings}{Settings}
+					\begin{umlcall}[op=keybinds\textrm{[}``Upgrade Range"\textrm{]=}`X', dt=5, padding=-3]{Player}{Settings}
+						\begin{umlcallself}[op=has\_keybind\_conflict(`X'), dt=3]{Settings}{Settings}
 						\end{umlcallself}
 					\end{umlcall}
 					
-					\begin{umlcall}[op=isPaused\textrm{=}false, dt=6.7]{Player}{currentRun}
+					\begin{umlcall}[op=is\_paused\textrm{=}false, dt=6.7]{Player}{currentRun}
 					\end{umlcall}
 				\end{umlcall}
 				
@@ -99,7 +99,7 @@
 			\end{umlseqdiag}
 			
 			\draw[draw=white, fill=white] (-0.2,-0.5) rectangle ++(0.4,-7.7);
-			\draw[dotted] (0,-0.5) -- (0,-8.2);
+			\draw[dotted] (0,-0.5) -- (0,-7.7);
 		\end{tikzpicture}
 	\end{center}
 	
@@ -115,11 +115,9 @@
 				\umlobject[class=Tower]{tower}
 				
 				\begin{umlcall}[op=upgradeTower(attribute)]{player}{tower}
-					\umlcreatecall[class=Question]{tower}{question}
+					\umlcreatecall[class=Question, x=12]{tower}{question}
 					
-					\begin{umlcall}[op=Submit Answer, dt=10]{player}{tower}
-					\end{umlcall}
-					\begin{umlcall}[op=answer(response), dt=0]{tower}{question}
+					\begin{umlcall}[op=answer(response), dt=12.4]{player}{question}
 						\begin{umlfragment}[type=alt, label=Correct Answer, inner xsep=10, inner ysep=2]
 							\begin{umlcall}[type=return, op=true]{question}{tower}
 							\end{umlcall}
@@ -129,7 +127,9 @@
 							\end{umlcall}
 							
 							\umlfpart[Wrong Answer]
-							\begin{umlcall}[type=return, op=false, dt=8]{question}{tower}
+							\begin{umlcall}[op=Show Correct Answer, dt=12]{question}{player}
+							\end{umlcall}
+							\begin{umlcall}[type=return, op=false, dt=-4]{question}{tower}
 							\end{umlcall}
 							\begin{umlcall}[type=return, op=false, dt=-5, padding=-8]{tower}{player}
 							\end{umlcall}
@@ -141,13 +141,13 @@
 				\umlsdnode[dt=2]{tower}
 			\end{umlseqdiag}
 			
-			\draw[draw=white, fill=white] (-0.2,-0.5) rectangle ++(0.4,-8);
-			\draw[dotted] (0,-0.5) -- (0,-8.5);
+			\draw[draw=white, fill=white] (-0.2,-0.5) rectangle ++(0.4,-9.5);
+			\draw[dotted] (0,-0.5) -- (0,-10);
 			\draw (-0.2, -3.86) -- (0.22, -3.86);
 			\draw[dashed] (-0.2, -6.83) -- (0.22, -6.83);
 			
-			\draw (7.85, -8.2) -- (8.15, -8.5);
-			\draw (8.15, -8.2) -- (7.85, -8.5);
+			\draw (11.85, -9.8) -- (12.15, -10.1);
+			\draw (12.15, -9.8) -- (11.85, -10.1);
 		\end{tikzpicture}
 	\end{center}
 \end{document}
