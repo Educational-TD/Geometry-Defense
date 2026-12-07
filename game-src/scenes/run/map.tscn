@@ -1052,7 +1052,7 @@ _data = {
 point_count = 5
 
 [sub_resource type="Gradient" id="Gradient_26gay"]
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.24705882, 0.21960784, 0.18431373, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_rfrv7"]
 gradient = SubResource("Gradient_26gay")
@@ -1060,7 +1060,7 @@ fill_from = Vector2(0.5, 0)
 fill_to = Vector2(0.5, 1)
 
 [sub_resource type="Gradient" id="Gradient_ns2jj"]
-colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.24705882, 0.21960784, 0.18431373, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_x7644"]
 gradient = SubResource("Gradient_ns2jj")
@@ -1157,7 +1157,7 @@ offset_left = 1216.0
 offset_top = -64.0
 offset_right = 101216.0
 offset_bottom = 99936.0
-color = Color(0, 0, 0, 1)
+color = Color(0.24705882, 0.21960784, 0.18431373, 1)
 
 [node name="RectBottom" type="ColorRect" parent="BorderGradients" unique_id=156004156]
 layout_mode = 0
@@ -1165,7 +1165,7 @@ offset_left = -64.0
 offset_top = 704.0
 offset_right = 99936.0
 offset_bottom = 100704.0
-color = Color(0, 0, 0, 1)
+color = Color(0.24705882, 0.21960784, 0.18431373, 1)
 
 [connection signal="timeout" from="EnemySpawnTimer" to="Path" method="spawn_enemy"]
 [connection signal="fire" from="Towers/Tower" to="Projectiles" method="_on_tower_fire"]
