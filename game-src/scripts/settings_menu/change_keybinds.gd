@@ -6,7 +6,7 @@ extends HBoxContainer
 ## Item list of keybinds
 @onready var keybind_list: VBoxContainer = keybind_popup.find_child("KeybindItemList")
 ## Back button for keybind config popup
-@onready var keybind_back: Label = keybind_popup.find_child("KeybindPopupBack")
+@onready var keybind_back: Button = keybind_popup.find_child("KeybindPopupBack")
 ## Keybind item template
 const KeybindItemScene: PackedScene = preload("res://scenes/settings_menu/keybind_item.tscn")
 const KeybindItem := preload("res://scripts/settings_menu/keybind_item.gd") # REMOVE THIS

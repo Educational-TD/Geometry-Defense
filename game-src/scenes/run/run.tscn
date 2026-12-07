@@ -426,6 +426,7 @@ text = "Exit Run"
 script = ExtResource("9_y3spc")
 
 [node name="QuestionMenu" type="CenterContainer" parent="." unique_id=1409103099 node_paths=PackedStringArray("MenuDarken", "QuestionText", "Answer", "SubmitButton", "Cooldown")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
 anchors_preset = -1
