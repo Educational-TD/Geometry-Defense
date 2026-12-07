@@ -27,22 +27,7 @@ bg_color = Color(0.80784315, 0.15686275, 0.15686275, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x53nd"]
 bg_color = Color(0, 0, 0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3owqy"]
-bg_color = Color(1, 0.94509804, 0.80784315, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.64705884, 0.4627451, 0.24313726, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-corner_detail = 12
-expand_margin_left = 20.0
-expand_margin_top = 20.0
-expand_margin_right = 20.0
-expand_margin_bottom = 20.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3owqy"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8upip"]
 bg_color = Color(0.64705884, 0.4627451, 0.24313726, 1)
@@ -555,10 +540,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 0
 
-[node name="PanelContainer" type="PanelContainer" parent="GameOverMenu" unique_id=1854944749]
-custom_minimum_size = Vector2(350, 280)
+[node name="Background" type="TextureRect" parent="GameOverMenu" unique_id=217899254]
+custom_minimum_size = Vector2(390, 320)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_3owqy")
+texture = ExtResource("2_g42ja")
+expand_mode = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="GameOverMenu" unique_id=1854944749]
+custom_minimum_size = Vector2(260, 240)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3owqy")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameOverMenu/PanelContainer" unique_id=48135880]
 layout_mode = 2
@@ -594,8 +585,9 @@ text = "Playtime: 00:00:00"
 horizontal_alignment = 1
 
 [node name="ExitRun" type="Button" parent="GameOverMenu/PanelContainer/VBoxContainer" unique_id=1720623239]
-custom_minimum_size = Vector2(0, 40)
+custom_minimum_size = Vector2(240, 40)
 layout_mode = 2
+size_flags_horizontal = 4
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
