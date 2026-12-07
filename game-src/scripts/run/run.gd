@@ -45,7 +45,7 @@ func _ready() -> void:
 	life_bar.max_value = MAX_HEALTH
 	life_bar.value = player_health
 	wave_label.text = str(current_wave)
-	time_label.text = "00:00:00"
+	time_label.text = "00:00"
 
 	_set_advance_available(true)
 
@@ -72,9 +72,12 @@ func _format_duration() -> String:
 		hours, time["minute"], time["second"]
 	]
 
-## Displays elapsed run time.
+## Displays elapsed run time using a compact format.
 func _update_timer() -> void:
-	time_label.text = _format_duration()
+	var total_seconds: int = int(elapsed_time)
+	var time: Dictionary = Time.get_time_dict_from_unix_time(total_seconds)
+	var hours: int = floori(total_seconds / 3600.0)
+	time_label.text = "%02d:%02d" % ([hours, time["minute"]] if hours > 0 else [time["minute"], time["second"]])
 
 ## Updates the availability and animation of the Advance button.
 func _set_advance_available(available: bool) -> void:
