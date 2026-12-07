@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://cdte5ovofw1qd" path="res://scenes/run/map.tscn" id="1_yeia0"]
 [ext_resource type="Texture2D" uid="uid://do55afjg2tq6t" path="res://sprites/menu.svg" id="2_g42ja"]
-[ext_resource type="Script" uid="uid://cf4tgsn2505vm" path="res://scenes/run/bottom.gd" id="2_kdgoc"]
 [ext_resource type="PackedScene" uid="uid://d1kr7mrxxw5qa" path="res://scenes/run/tower_graphics.tscn" id="3_cnkn7"]
 [ext_resource type="Texture2D" uid="uid://orlf5bl1q27r" path="res://sprites/hexagon.svg" id="4_7yo0l"]
 [ext_resource type="Script" uid="uid://c7mssm71670lr" path="res://scripts/run/selected_tower_ui.gd" id="4_fo0ly"]
@@ -17,6 +16,14 @@
 [ext_resource type="Script" uid="uid://d1bqbllupw2sr" path="res://scripts/run/question_menu.gd" id="10_0pc8y"]
 [ext_resource type="Script" uid="uid://bshqhqub3xhmr" path="res://scripts/run/open_settings.gd" id="12_fo0ly"]
 [ext_resource type="Script" uid="uid://46bei8ojp1bn" path="res://scripts/run/map/cooldown_indicator.gd" id="15_x53nd"]
+
+[sub_resource type="GDScript" id="GDScript_l6p45"]
+script/source = "extends Control
+
+
+#func _input(event: InputEvent) -> void:
+	#print(\"BOTTOM\")
+"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7644"]
 bg_color = Color(0.8995955, 0.45605642, 0.28619048, 0.654902)
@@ -49,7 +56,7 @@ anchor_bottom = 1.0
 offset_top = -80.0
 grow_horizontal = 2
 grow_vertical = 0
-script = ExtResource("2_kdgoc")
+script = SubResource("GDScript_l6p45")
 
 [node name="Background" type="NinePatchRect" parent="Bottom" unique_id=322250688]
 layout_mode = 1
@@ -428,6 +435,7 @@ text = "Exit Run"
 script = ExtResource("9_y3spc")
 
 [node name="QuestionMenu" type="CenterContainer" parent="." unique_id=1409103099 node_paths=PackedStringArray("MenuDarken", "QuestionText", "Answer", "SubmitButton", "Cooldown")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
 anchors_preset = -1
