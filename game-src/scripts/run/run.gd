@@ -28,6 +28,7 @@ var player_health: int = MAX_HEALTH
 var enemies_spawned: int = 0
 var enemies_per_wave: int = BASE_ENEMIES
 var run_completion_date: String = ""
+var advance_tween: Tween
 
 @onready var wave_label: RichTextLabel = $Right/RightInfo/WaveCount/CountText
 @onready var time_label: RichTextLabel = $Right/RightInfo/RunTime/RunTime
@@ -52,6 +53,7 @@ func _ready() -> void:
 		spawn_timer.timeout.disconnect(original_spawn)
 
 	spawn_timer.timeout.connect(_on_spawn_timer_timeout)
+	_set_advance_available(true)
 
 ## Updates the run timer and checks for wave completion.
 func _process(delta: float) -> void:
@@ -74,6 +76,32 @@ func _update_timer() -> void:
 
 	time_label.text = "[color=black][font_size=20]%02d:%02d[/font_size][/color]" % [minutes, seconds]  
 
+## Updates the availability and animation of the Advance button.
+func _set_advance_available(available: bool) -> void:
+	if advance_tween != null and advance_tween.is_valid():
+		advance_tween.kill()
+
+	advance_button.disabled = not available
+	advance_button.offset_transform_position = Vector2.ZERO
+
+	if available:
+		advance_button.modulate.a = 1.0
+		advance_tween = create_tween().set_loops()
+		advance_tween.set_trans(Tween.TRANS_SINE)
+		advance_tween.set_ease(Tween.EASE_IN_OUT)
+		advance_tween.tween_property(
+			advance_button,
+			"offset_transform_position",
+			Vector2(5, 0), 0.6
+		)
+		advance_tween.tween_property(
+			advance_button,
+			"offset_transform_position",
+			Vector2(-5, 0), 0.6
+		)
+	else:
+		advance_button.modulate.a = 0.35
+
 ## Starts the defense stage from the rest stage.
 func _start_defense() -> void:
 	if current_state != RunState.REST:
@@ -81,7 +109,7 @@ func _start_defense() -> void:
 
 	current_state = RunState.DEFENSE
 	enemies_spawned = 0
-	advance_button.disabled = true
+	_set_advance_available(false)
 	spawn_timer.start()
 
 ## Spawns enemies until the wave limit is reached.
@@ -127,7 +155,7 @@ func _finish_wave() -> void:
 
 	wave_label.text = "[color=black][font_size=20]%d[/font_size][/color]" % current_wave
 
-	advance_button.disabled = false
+	_set_advance_available(true)
 
 ## Reduces player health when an enemy reaches the end of the path.
 func _on_enemy_removed(enemy: PathFollow2D) -> void:
@@ -151,7 +179,7 @@ func _game_over() -> void:
 
 	current_state = RunState.GAME_OVER
 	spawn_timer.stop()
-	advance_button.disabled = true
+	_set_advance_available(false)
 	$Map.set_deferred("process_mode", Node.PROCESS_MODE_DISABLED)
 
 	run_completion_date = _get_current_date()
