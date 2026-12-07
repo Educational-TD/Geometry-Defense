@@ -337,9 +337,10 @@ stretch_mode = 3
 
 [node name="RunTime" type="RichTextLabel" parent="Right/RightInfo/RunTime" unique_id=1788230432]
 layout_mode = 0
-offset_top = 16.0
-offset_right = 100.0
-offset_bottom = 72.0
+offset_left = -4.0
+offset_top = 18.0
+offset_right = 96.0
+offset_bottom = 74.0
 bbcode_enabled = true
 text = "[color=black][font_size=\"20\"]12:34[/font_size][/color]"
 fit_content = true
