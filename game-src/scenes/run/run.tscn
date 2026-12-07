@@ -32,6 +32,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 
 [node name="Map" parent="." unique_id=815279230 instance=ExtResource("1_yeia0")]
 position = Vector2(-10, -16)
