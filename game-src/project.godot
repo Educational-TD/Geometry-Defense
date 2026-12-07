@@ -21,11 +21,16 @@ config/icon="uid://bailfd4d7wfx2"
 
 Settings="*uid://b8dpsdu2t6onr"
 SavedScores="*uid://bnub2oscslff5"
+QuestionBank="*uid://bbbit8sevcuqp"
 
 [display]
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/gut/plugin.cfg")
 
 [input]
 
