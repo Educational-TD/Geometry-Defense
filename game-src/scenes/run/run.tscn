@@ -22,6 +22,9 @@ bg_color = Color(0.8995955, 0.45605642, 0.28619048, 0.654902)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rfrv7"]
 bg_color = Color(0.80784315, 0.15686275, 0.15686275, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x53nd"]
+bg_color = Color(0, 0, 0, 0)
+
 [node name="Run" type="Control" unique_id=1798593918]
 layout_mode = 3
 anchors_preset = 15
@@ -433,7 +436,7 @@ MenuDarken = NodePath("../MenuDarken")
 QuestionText = NodePath("QuestionData/Question")
 Answer = NodePath("QuestionData/AnswerSpace/Answer")
 SubmitButton = NodePath("QuestionData/AnswerSpace/Submit")
-Cooldown = NodePath("QuestionData/CooldownIndicator/Cooldown")
+Cooldown = NodePath("QuestionData/AnswerSpace/Submit/CooldownIndicator/Cooldown")
 
 [node name="Background" type="TextureRect" parent="QuestionMenu" unique_id=1763739594]
 layout_mode = 2
@@ -485,15 +488,22 @@ focus_previous = NodePath("../Answer")
 mouse_default_cursor_shape = 2
 text = "Submit"
 
-[node name="CooldownIndicator" type="ProgressBar" parent="QuestionMenu/QuestionData" unique_id=1112066404 node_paths=PackedStringArray("Cooldown")]
-layout_mode = 2
+[node name="CooldownIndicator" type="ProgressBar" parent="QuestionMenu/QuestionData/AnswerSpace/Submit" unique_id=1112066404 node_paths=PackedStringArray("Cooldown")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/background = SubResource("StyleBoxFlat_x53nd")
 max_value = 1.0
 step = 0.001
 show_percentage = false
 script = ExtResource("15_x53nd")
 Cooldown = NodePath("Cooldown")
 
-[node name="Cooldown" type="Timer" parent="QuestionMenu/QuestionData/CooldownIndicator" unique_id=448090368]
+[node name="Cooldown" type="Timer" parent="QuestionMenu/QuestionData/AnswerSpace/Submit/CooldownIndicator" unique_id=448090368]
 wait_time = 4.0
 one_shot = true
 autostart = true
