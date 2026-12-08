@@ -4,6 +4,8 @@ extends Button
 
 func _pressed() -> void:
 	get_tree().paused = false
+	Music.player.stop()
+	Music.player.volume_db = 0
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 ## Allows cancellation to exit the run when enabled.

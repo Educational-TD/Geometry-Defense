@@ -8,12 +8,14 @@ func _on_pause() -> void:
 	MenuDarken.show()
 	show()
 	get_tree().paused = true
+	Music.player.volume_db = -5
 	OnPauseFocus.grab_focus.call_deferred()
 
 func _on_unpause() -> void:
 	MenuDarken.hide()
 	hide()
 	get_tree().paused = false
+	Music.player.volume_db = 0
 	OnUnpauseFocus.grab_focus.call_deferred()
 
 
