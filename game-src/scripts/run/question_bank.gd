@@ -136,7 +136,7 @@ func _grade_7(index: int) -> Question:
 		4: # Sale price
 			var price: int = 20 * randi_range(1, 10)
 			var discount: int = [5, 10, 15, 20, 25, 50].pick_random()
-			return _make("A backpack costs $%d before a %d%% discount. What is its sale price in dollars before tax?" % [price, discount], price * (100 - discount) / 100.0, "%d × (100 − %d) ÷ 100" % [price, discount])
+			return _make("A backpack costs $%d before a %d%% discount. What is the price in dollars with the discount?" % [price, discount], price * (100 - discount) / 100.0, "%d × (100 − %d) ÷ 100" % [price, discount])
 		5: # Fractional time
 			var quarters: int = randi_range(1, 3)
 			var speed: int = [8, 12, 16, 20].pick_random()
