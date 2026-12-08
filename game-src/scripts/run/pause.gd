@@ -18,6 +18,9 @@ func _on_unpause() -> void:
 
 
 func _input(_event: InputEvent) -> void:
+	if $"../GameOverMenu".visible:
+		return
+
 	if Input.is_action_just_pressed("ui_cancel"):
 		accept_event()
 		if visible:
