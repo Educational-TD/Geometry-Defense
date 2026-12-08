@@ -8,7 +8,7 @@ This project was made for the COMP 4110 course at University of Massachusetts Lo
 
 ## Playing the Game
 
-The game can be played on [our website](https://educational-td.github.io/SWE/)
+The game can be played on [our website](https://educational-td.github.io/Geometry-Defense/)
 or on [itch.io](https://qnobletaylor.itch.io/geometry-defense)
 
 ## Building From Source
