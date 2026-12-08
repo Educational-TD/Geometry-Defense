@@ -4,54 +4,36 @@
 [ext_resource type="Texture2D" uid="uid://b6ekqkf7tg1th" path="res://scenes/credits_background/rock_sand.svg" id="2_3ihm5"]
 [ext_resource type="Texture2D" uid="uid://cgvmvlyy1rwme" path="res://scenes/credits_background/grass_sand.svg" id="2_yehlv"]
 
-[node name="CreditsBackround" type="Control" unique_id=288054549]
-modulate = Color(0.78352344, 0.7835234, 0.7835234, 1)
-layout_mode = 3
+[node name="CreditsBackround" type="TextureRect" unique_id=1228073727]
+modulate = Color(0.5137255, 0.5137255, 0.5137255, 1)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="water_texture_rect" type="TextureRect" parent="." unique_id=2145752532]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_gac2f")
-
-[node name="sand_texture_rect" type="TextureRect" parent="." unique_id=119082499]
-layout_mode = 1
-offset_right = 317.0
-offset_bottom = 317.0
-texture = ExtResource("2_yehlv")
-
-[node name="sand_texture_rect2" type="TextureRect" parent="." unique_id=142294080]
+[node name="Water" type="NinePatchRect" parent="." unique_id=1727963138]
 layout_mode = 0
-offset_left = 317.0
-offset_right = 518.0
-offset_bottom = 317.0
-texture = ExtResource("2_yehlv")
+offset_left = -400.0
+offset_top = -80.0
+offset_right = 1488.0
+offset_bottom = 872.0
+texture = ExtResource("1_gac2f")
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="sand_texture_rect3" type="TextureRect" parent="." unique_id=1912902299]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -58.0
-offset_right = 259.0
-offset_bottom = 317.0
-grow_horizontal = 2
+[node name="Sand" type="NinePatchRect" parent="." unique_id=895030031]
+layout_mode = 0
+offset_left = -397.0
+offset_right = 1488.0
+offset_bottom = 168.0
 texture = ExtResource("2_yehlv")
+region_rect = Rect2(0, 0, 192, 192)
+axis_stretch_horizontal = 1
 
-[node name="rock_sand_texture_rect" type="TextureRect" parent="." unique_id=1020619450]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -317.0
-offset_bottom = 317.0
-grow_horizontal = 0
+[node name="Rock" type="NinePatchRect" parent="." unique_id=1784894704]
+layout_mode = 0
+offset_right = 176.0
+offset_bottom = 168.0
 texture = ExtResource("2_3ihm5")
+axis_stretch_horizontal = 2
