@@ -31,7 +31,7 @@ texture = ExtResource("2_yehlv")
 [node name="sand_texture_rect2" type="TextureRect" parent="." unique_id=142294080]
 layout_mode = 0
 offset_left = 317.0
-offset_right = 518.0
+offset_right = 528.0
 offset_bottom = 317.0
 texture = ExtResource("2_yehlv")
 
