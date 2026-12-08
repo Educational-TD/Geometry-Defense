@@ -179,6 +179,28 @@ a {
     }
 }
 
+#screenshots {
+    margin-top: 4rem;
+
+    width: var(--body-width);
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0.5rem;
+
+    & > li {
+        max-width: 30%;
+        & > img {
+            max-width: 100%;
+        }
+    }
+    @media (width <= 600px) {
+        & > li {
+            max-width: 40%;
+        }
+    }
+}
+
 
 #documents {
     margin-bottom: 4rem;
