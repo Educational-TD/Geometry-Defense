@@ -90,10 +90,10 @@ func load_scores() -> void:
 	for i in range(_MAX_SAVES):
 		# Get serialized saved data
 		var data: Dictionary
-		data = _scores_config.get_value("Scores", str(i), {"score":"null"})
+		data = _scores_config.get_value("Scores", str(i), {})
 
 		scores[i] = Score.new()
-		if data["score"] != "null":
+		if not data.is_empty():
 			scores[i]._deserialize(data) # Build new object
 			if not scores[i].score_is_blank():
 				_total_saved += 1
@@ -111,6 +111,13 @@ func save_scores() -> void:
 	var err = _scores_config.save(_file_path)
 	if err != OK:
 		print("Error in saving config")
+
+
+## Resets the saved scores
+func clear_scores() -> void:
+	_scores_config.clear()
+	_scores_config.save(SavedScores._file_path)
+	load_scores()
 
 
 ## Checks if no scores have been saved yet

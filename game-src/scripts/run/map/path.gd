@@ -8,5 +8,9 @@ func _draw() -> void:
 
 
 var enemy = preload("res://scenes/run/enemy.tscn")
-func spawn_enemy() -> void:
-	add_child(enemy.instantiate())
+
+## Spawns an enemy along the path with the specified number of polygon sides.
+func spawn_enemy(initial_sides: int = 3) -> void:
+	var new_enemy: PathFollow2D = enemy.instantiate()
+	new_enemy.sides = initial_sides
+	add_child(new_enemy)

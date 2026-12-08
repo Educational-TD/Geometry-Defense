@@ -11,6 +11,7 @@ func _input(event: InputEvent) -> void:
 func _start_game(difficulty: Settings.Difficulty) -> void:
 	Settings.difficulty = difficulty
 	Settings.save_user_config()
+	Music.player.play()
 	get_tree().change_scene_to_file("res://scenes/run/run.tscn")
 
 func _on_grade_6_pressed() -> void:

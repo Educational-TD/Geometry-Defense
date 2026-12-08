@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b18dtv01m0b3g"]
 
+[ext_resource type="Script" uid="uid://c5asdqrk302fh" path="res://scripts/run/run.gd" id="1_x53nd"]
 [ext_resource type="PackedScene" uid="uid://cdte5ovofw1qd" path="res://scenes/run/map.tscn" id="1_yeia0"]
 [ext_resource type="Texture2D" uid="uid://do55afjg2tq6t" path="res://sprites/menu.svg" id="2_g42ja"]
 [ext_resource type="PackedScene" uid="uid://d1kr7mrxxw5qa" path="res://scenes/run/tower_graphics.tscn" id="3_cnkn7"]
 [ext_resource type="Texture2D" uid="uid://orlf5bl1q27r" path="res://sprites/hexagon.svg" id="4_7yo0l"]
 [ext_resource type="Script" uid="uid://c7mssm71670lr" path="res://scripts/run/selected_tower_ui.gd" id="4_fo0ly"]
 [ext_resource type="Script" uid="uid://yy5h8gbe76mr" path="res://scripts/run/upgrade.gd" id="5_fo0ly"]
+[ext_resource type="Script" uid="uid://c0ey3pkgwr7ee" path="res://scripts/run/upgrade_selector.gd" id="5_l6p45"]
 [ext_resource type="Texture2D" uid="uid://b1nbkntkcw8yy" path="res://sprites/forward.svg" id="6_g42ja"]
 [ext_resource type="Texture2D" uid="uid://br4oadyjre8sa" path="res://sprites/pause.svg" id="6_x53nd"]
 [ext_resource type="Texture2D" uid="uid://gf53movjw701" path="res://sprites/forward-focus.svg" id="7_cnkn7"]
@@ -14,7 +16,7 @@
 [ext_resource type="Script" uid="uid://cujklx1xmitmy" path="res://scripts/run/exit_run.gd" id="9_y3spc"]
 [ext_resource type="Script" uid="uid://d1bqbllupw2sr" path="res://scripts/run/question_menu.gd" id="10_0pc8y"]
 [ext_resource type="Script" uid="uid://bshqhqub3xhmr" path="res://scripts/run/open_settings.gd" id="12_fo0ly"]
-[ext_resource type="Script" uid="uid://46bei8ojp1bn" path="res://scenes/run/cooldown_indicator.gd" id="15_x53nd"]
+[ext_resource type="Script" uid="uid://46bei8ojp1bn" path="res://scripts/run/map/cooldown_indicator.gd" id="15_x53nd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x7644"]
 bg_color = Color(0.8995955, 0.45605642, 0.28619048, 0.654902)
@@ -25,6 +27,15 @@ bg_color = Color(0.80784315, 0.15686275, 0.15686275, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x53nd"]
 bg_color = Color(0, 0, 0, 0)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3owqy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8upip"]
+bg_color = Color(0.64705884, 0.4627451, 0.24313726, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [node name="Run" type="Control" unique_id=1798593918]
 layout_mode = 3
 anchors_preset = 15
@@ -32,6 +43,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_x53nd")
 
 [node name="Map" parent="." unique_id=815279230 instance=ExtResource("1_yeia0")]
 position = Vector2(-10, -16)
@@ -82,6 +95,7 @@ offset_transform_scale = Vector2(0.9, 0.9)
 script = ExtResource("4_fo0ly")
 
 [node name="Upgrades" type="HBoxContainer" parent="Bottom" unique_id=188660329]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -90,6 +104,7 @@ offset_left = 200.0
 offset_right = -250.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("5_l6p45")
 
 [node name="DamageUpgrade" type="Control" parent="Bottom/Upgrades" unique_id=350579065]
 layout_mode = 2
@@ -278,6 +293,8 @@ layout_mode = 0
 offset_top = 16.0
 offset_right = 100.0
 offset_bottom = 72.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
 bbcode_enabled = true
 text = "[color=black][font_size=\"20\"]25[/font_size][/color]"
 fit_content = true
@@ -307,14 +324,15 @@ stretch_mode = 3
 
 [node name="RunTime" type="RichTextLabel" parent="Right/RightInfo/RunTime" unique_id=1788230432]
 layout_mode = 0
-offset_top = 16.0
+offset_top = 1.0
 offset_right = 100.0
-offset_bottom = 72.0
-bbcode_enabled = true
-text = "[color=black][font_size=\"20\"]12:34[/font_size][/color]"
-fit_content = true
+offset_bottom = 57.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 20
+text = "00:00"
 autowrap_mode = 0
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="LifeBar" type="ProgressBar" parent="Right/RightInfo" unique_id=1116730491]
 layout_mode = 2
@@ -332,7 +350,7 @@ show_percentage = false
 [node name="AdvanceButton" type="TextureButton" parent="Right/RightInfo" unique_id=1310940181]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-offset_transform_scale = Vector2(0.15, 0.15)
+offset_transform_enabled = true
 texture_normal = ExtResource("6_g42ja")
 texture_hover = ExtResource("7_cnkn7")
 texture_focused = ExtResource("7_cnkn7")
@@ -422,6 +440,7 @@ text = "Exit Run"
 script = ExtResource("9_y3spc")
 
 [node name="QuestionMenu" type="CenterContainer" parent="." unique_id=1409103099 node_paths=PackedStringArray("MenuDarken", "QuestionText", "Answer", "SubmitButton", "Cooldown")]
+unique_name_in_owner = true
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -508,8 +527,92 @@ wait_time = 4.0
 one_shot = true
 autostart = true
 
+[node name="GameOverMenu" type="CenterContainer" parent="." unique_id=1552031738]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Background" type="TextureRect" parent="GameOverMenu" unique_id=217899254]
+custom_minimum_size = Vector2(390, 320)
+layout_mode = 2
+texture = ExtResource("2_g42ja")
+expand_mode = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="GameOverMenu" unique_id=1854944749]
+custom_minimum_size = Vector2(260, 240)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_3owqy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverMenu/PanelContainer" unique_id=48135880]
+layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="Title" type="Label" parent="GameOverMenu/PanelContainer/VBoxContainer" unique_id=607127037]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.12156863, 1)
+theme_override_font_sizes/font_size = 32
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="WaveReached" type="Label" parent="GameOverMenu/PanelContainer/VBoxContainer" unique_id=1493006726]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.12156863, 1)
+theme_override_font_sizes/font_size = 18
+text = "Wave Reached: 1"
+horizontal_alignment = 1
+
+[node name="FinalScore" type="Label" parent="GameOverMenu/PanelContainer/VBoxContainer" unique_id=95485915]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.12156863, 1)
+theme_override_font_sizes/font_size = 18
+text = "Final Score: 100"
+horizontal_alignment = 1
+
+[node name="Playtime" type="Label" parent="GameOverMenu/PanelContainer/VBoxContainer" unique_id=46872058]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32941177, 0.22352941, 0.12156863, 1)
+theme_override_font_sizes/font_size = 18
+text = "Playtime: 00:00:00"
+horizontal_alignment = 1
+
+[node name="ExitRun" type="Button" parent="GameOverMenu/PanelContainer/VBoxContainer" unique_id=1720623239]
+custom_minimum_size = Vector2(240, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath(".")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath(".")
+focus_previous = NodePath(".")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_8upip")
+text = "Main Menu"
+script = ExtResource("9_y3spc")
+exit_on_cancel = true
+
+[connection signal="enemy_spawn_requested" from="." to="Map/Path" method="spawn_enemy"]
 [connection signal="selected_tower_update" from="Map" to="Bottom/SelectedShipDisplay/SelectedShip" method="_on_selected_tower_update"]
+[connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades" method="_on_map_selected_tower_update"]
+[connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/DamageUpgrade/InputDetector" method="_on_map_selected_tower_update"]
+[connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/FireRateUpgrade/InputDetector" method="_on_map_selected_tower_update"]
+[connection signal="selected_tower_update" from="Map" to="Bottom/Upgrades/RangeUpgrade/InputDetector" method="_on_map_selected_tower_update"]
+[connection signal="timeout" from="Map/EnemySpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="pressed" from="Bottom/Upgrades/DamageUpgrade/InputDetector" to="Bottom/Upgrades/DamageUpgrade/InputDetector" method="_on_pressed" binds= [0]]
+[connection signal="pressed" from="Bottom/Upgrades/FireRateUpgrade/InputDetector" to="Bottom/Upgrades/FireRateUpgrade/InputDetector" method="_on_pressed" binds= [1]]
+[connection signal="pressed" from="Bottom/Upgrades/RangeUpgrade/InputDetector" to="Bottom/Upgrades/RangeUpgrade/InputDetector" method="_on_pressed" binds= [2]]
+[connection signal="pressed" from="Right/RightInfo/AdvanceButton" to="." method="_start_defense"]
 [connection signal="pressed" from="PauseButton" to="PauseMenu" method="_on_pause"]
 [connection signal="pressed" from="PauseMenu/Buttons/Resume" to="PauseMenu" method="_on_unpause"]
 [connection signal="text_submitted" from="QuestionMenu/QuestionData/AnswerSpace/Answer" to="QuestionMenu" method="_on_answer_submitted"]
 [connection signal="pressed" from="QuestionMenu/QuestionData/AnswerSpace/Submit" to="QuestionMenu" method="_on_answer_submitted"]
+
+[editable path="Map"]
